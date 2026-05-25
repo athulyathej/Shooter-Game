@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://dotol3rf7ax54"]
+
+[ext_resource type="Script" uid="uid://3k6e30kypdkv" path="res://map_ai.gd" id="1_18n7c"]
+[ext_resource type="PackedScene" uid="uid://hdyc1advq2lr" path="res://team.tscn" id="2_ks2hk"]
+
+[node name="MapAI" type="Node2D"]
+script = ExtResource("1_18n7c")
+
+[node name="Team" parent="." instance=ExtResource("2_ks2hk")]
+team = 0
+
+[node name="UnitContainer" type="Node2D" parent="."]
+
+[node name="RespawnTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="RespawnTimer" to="." method="_on_respawn_timer_timeout"]

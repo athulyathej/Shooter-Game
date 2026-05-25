@@ -1,0 +1,61 @@
+[gd_scene load_steps=12 format=3 uid="uid://fu1amsumtj2d"]
+
+[ext_resource type="Script" uid="uid://d3o5e4aj6r775" path="res://actors/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://cilxyoqqxraoo" path="res://kenney_top-down-shooter/Spritesheet/spritesheet_characters.png" id="2_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://dlnb8mmgjx14m" path="res://actors/health.tscn" id="4_esgq3"]
+[ext_resource type="Script" uid="uid://8460gbagd0ch" path="res://actors/weapon_manager.gd" id="5_33vod"]
+[ext_resource type="PackedScene" uid="uid://hdyc1advq2lr" path="res://team.tscn" id="5_kjkj0"]
+[ext_resource type="PackedScene" uid="uid://clswa43aca80t" path="res://weapons/pistol.tscn" id="5_tue77"]
+[ext_resource type="PackedScene" uid="uid://noqd70fc4iju" path="res://weapons/sumachine_gun.tscn" id="7_33vod"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_tue77"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(22, 37)
+
+[sub_resource type="Gradient" id="Gradient_kjkj0"]
+offsets = PackedFloat32Array(0, 0.70666665)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tue77"]
+gradient = SubResource("Gradient_kjkj0")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+z_index = 1
+script = ExtResource("1_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_tue77")
+texture = ExtResource("2_i3pqv")
+region_enabled = true
+region_rect = Rect2(346.9872, 43.62579, 37.64984, 44.178707)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["player"]]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="Health" parent="." instance=ExtResource("4_esgq3")]
+
+[node name="Team" parent="." instance=ExtResource("5_kjkj0")]
+team = 0
+
+[node name="CameraTransform" type="RemoteTransform2D" parent="."]
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(1, -1)
+scale = Vector2(5, 5)
+energy = 1.97
+texture = SubResource("GradientTexture2D_tue77")
+
+[node name="WeaponManager" type="Node2D" parent="."]
+position = Vector2(24, 13)
+script = ExtResource("5_33vod")
+
+[node name="Pistol" parent="WeaponManager" instance=ExtResource("5_tue77")]
+visible = false
+
+[node name="SumachineGun" parent="WeaponManager" instance=ExtResource("7_33vod")]
+position = Vector2(-4, 0)

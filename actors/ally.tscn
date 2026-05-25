@@ -1,0 +1,54 @@
+[gd_scene load_steps=10 format=3 uid="uid://dii2viv58s8vi"]
+
+[ext_resource type="Script" uid="uid://c4j57felikqej" path="res://actors/actor.gd" id="1_edr0o"]
+[ext_resource type="Texture2D" uid="uid://cilxyoqqxraoo" path="res://kenney_top-down-shooter/Spritesheet/spritesheet_characters.png" id="2_f3s4o"]
+[ext_resource type="PackedScene" uid="uid://dlnb8mmgjx14m" path="res://actors/health.tscn" id="3_p5kws"]
+[ext_resource type="PackedScene" uid="uid://ccisosndbjhq6" path="res://weapons/weapon.tscn" id="4_ow4lk"]
+[ext_resource type="Script" uid="uid://ctsuyuepl5etq" path="res://actors/ai.gd" id="5_7trm2"]
+[ext_resource type="PackedScene" uid="uid://hdyc1advq2lr" path="res://team.tscn" id="6_sewne"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_edr0o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(23, 45)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dpeei"]
+radius = 147.411
+
+[node name="Ally" type="CharacterBody2D"]
+script = ExtResource("1_edr0o")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_edr0o")
+texture = ExtResource("2_f3s4o")
+region_enabled = true
+region_rect = Rect2(348.14426, 0.32600784, 38.44638, 43.712975)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2.5, 0.5)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="Health" parent="." instance=ExtResource("3_p5kws")]
+
+[node name="Weapon" parent="." instance=ExtResource("4_ow4lk")]
+position = Vector2(19, 12)
+
+[node name="AI" type="Node2D" parent="."]
+script = ExtResource("5_7trm2")
+
+[node name="DetectionZone" type="Area2D" parent="AI" groups=["enemy"]]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AI/DetectionZone"]
+shape = SubResource("CircleShape2D_dpeei")
+
+[node name="PatrolTimer" type="Timer" parent="AI"]
+wait_time = 3.0
+one_shot = true
+
+[node name="Team" parent="." instance=ExtResource("6_sewne")]
+team = 0
+
+[connection signal="body_entered" from="AI/DetectionZone" to="AI" method="_on_detection_zone_body_entered"]
+[connection signal="body_exited" from="AI/DetectionZone" to="AI" method="_on_detection_zone_body_exited"]
+[connection signal="timeout" from="AI/PatrolTimer" to="AI" method="_on_patrol_timer_timeout"]

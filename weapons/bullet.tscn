@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://bqtjmmiw7eq4l"]
+
+[ext_resource type="Texture2D" uid="uid://c84g830x3xsi" path="res://kenney_top-down-shooter/Spritesheet/sheet_tanks.png" id="1_v7oki"]
+[ext_resource type="Script" uid="uid://d2555u3q7x6hm" path="res://weapons/bullet.gd" id="1_v8qja"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8qja"]
+size = Vector2(6, 8)
+
+[sub_resource type="Gradient" id="Gradient_l3ktd"]
+offsets = PackedFloat32Array(0, 0.72)
+colors = PackedColorArray(0.83843315, 0.83506256, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6j2x7"]
+gradient = SubResource("Gradient_l3ktd")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Bullet" type="Area2D"]
+script = ExtResource("1_v8qja")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-2.2737368e-13, 0.30000007)
+rotation = 1.5707964
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_v7oki")
+region_enabled = true
+region_rect = Rect2(775.00116, 306.6094, 20.548767, 33.056732)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3.8146973e-06, 0.3000021)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_v8qja")
+
+[node name="KillTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(-9.536743e-07, -4.7683716e-07)
+scale = Vector2(0.578125, 0.4576823)
+energy = 0.22
+texture = SubResource("GradientTexture2D_6j2x7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="KillTimer" to="." method="_on_kill_timer_timeout"]

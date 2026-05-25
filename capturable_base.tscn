@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://cx6clcj31yxt4"]
+
+[ext_resource type="Script" uid="uid://ck36efjmntume" path="res://capturable_base.gd" id="1_6q8rx"]
+[ext_resource type="Texture2D" uid="uid://b3bpi5odffnp3" path="res://kenney_top-down-shooter/Tilesheet/tilesheet_complete.png" id="2_ybunu"]
+[ext_resource type="PackedScene" uid="uid://hdyc1advq2lr" path="res://team.tscn" id="3_lr4wm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_auvsh"]
+size = Vector2(327, 315)
+
+[node name="CapturableBase" type="Area2D"]
+script = ExtResource("1_6q8rx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_auvsh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ybunu")
+region_enabled = true
+region_rect = Rect2(1552.0211, 464.36896, 31.556152, 31.556213)
+
+[node name="Team" parent="." instance=ExtResource("3_lr4wm")]
+
+[node name="CaptureTimer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="timeout" from="CaptureTimer" to="." method="_on_capture_timer_timeout"]
