@@ -58,3 +58,17 @@ func _process(_delta: float) -> void:
 			
 			HighLevelNetworkHandler.start_client(ip_address)
 			print("connected")
+
+
+func _on_button_pressed() -> void:
+	if multiplayer.is_server():
+		rpc("load_game_world", HighLevelNetworkHandler.connected_players)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func load_game_world(official_roaster: Array):
+	set_process(false)
+	
+	HighLevelNetworkHandler.connected_players = official_roaster
+	
+	get_tree().change_scene_to_file("res://main.tscn")

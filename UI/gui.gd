@@ -11,7 +11,7 @@ extends CanvasLayer
 var player: Player
 
 func _process(_delta: float) -> void:
-	if player != null:
+	if player != null and !player.is_connected("died", self.on_player_died):
 		player.connect("died", self.on_player_died)
 
 

@@ -12,7 +12,7 @@ signal died(time)
 @onready var health_stat: Node2D = $Health
 @onready var weapon_manager: Node2D = $WeaponManager
 @onready var camera_transform: RemoteTransform2D = $CameraTransform
-
+@onready var sprite_2d: Sprite2D = $Sprite2D
 
 
 func _enter_tree() -> void:
@@ -23,30 +23,30 @@ func _ready() -> void:
 	weapon_manager.initialize(team.team)
 	
 	if is_multiplayer_authority():
-		#await get_tree().physics_frame
+		
 		
 		var main_camera = get_tree().current_scene.get_node("Camera2D")
 		
 		if main_camera != null:
 			camera_transform.remote_path = main_camera.get_path()
 		
+		var gui = get_tree().current_scene.get_node("GUI")
+	
+		if gui != null:
+			gui.set_player(self)
 		
-		var spawn_points_container = get_tree().current_scene.get_node("Spawn_points")
-		var all_spawn_points = spawn_points_container.get_children()
+		var roaster = HighLevelNetworkHandler.connected_players.duplicate()
 		
+		roaster.sort()
 		
-		var available_spawns = []
+		var my_index = roaster.find(multiplayer.get_unique_id())
 		
-		for area in all_spawn_points:
-			if !area.has_overlapping_bodies():
-				print(area.has_overlapping_bodies())
-				available_spawns.append(area)
-		
-		print(available_spawns)
-		if available_spawns.size() > 0:
-			global_position = available_spawns.pick_random().global_position
-		else:
-			global_position = all_spawn_points.pick_random().global_position
+		if my_index != -1:
+			var spawn_points = get_tree().current_scene.get_node("Spawn_points").get_children()
+			
+			global_position = spawn_points[my_index % spawn_points.size()].global_position
+			
+	
 
 func spawn(point):
 	global_position = point
@@ -62,13 +62,6 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 	look_at(get_global_mouse_position())
-	
-	
-	var gui = get_tree().current_scene.get_node("GUI")
-	
-	if gui != null:
-		gui.set_player(self)
-	
 
 
 
@@ -89,5 +82,15 @@ func handle_hit():
 		
 func die():
 	emit_signal("died", 3)
-	#await get_tree().physics_frame
-	queue_free()
+	sprite_2d.hide()
+	
+	$CollisionShape2D.set_deferred("disabled", true)
+	
+	weapon_manager.queue_free()
+	set_process(false)
+	set_physics_process(false)
+	
+	await get_tree().create_timer(3.0).timeout
+	
+	if multiplayer.is_server():
+		queue_free()

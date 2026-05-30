@@ -1,11 +1,10 @@
-[gd_scene load_steps=12 format=3 uid="uid://cjeqmkp2j4c8g"]
+[gd_scene load_steps=11 format=3 uid="uid://cjeqmkp2j4c8g"]
 
 [ext_resource type="Script" uid="uid://bh8omxonskg0n" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="Script" uid="uid://n7ah77wwaimq" path="res://weapons/bullet_manager.gd" id="4_lquwl"]
 [ext_resource type="Texture2D" uid="uid://b3bpi5odffnp3" path="res://kenney_top-down-shooter/Tilesheet/tilesheet_complete.png" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://b0boexfo4c631" path="res://UI/gui.tscn" id="9_kek77"]
 [ext_resource type="Script" uid="uid://cfj870m8kwnrw" path="res://Network/network_ui.gd" id="11_efxa6"]
-[ext_resource type="Script" uid="uid://btp626y1mqqrd" path="res://Network/multiplayer_spawner.gd" id="12_dg77c"]
 [ext_resource type="PackedScene" uid="uid://fu1amsumtj2d" path="res://actors/player.tscn" id="13_ycdy4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kek77"]
@@ -944,6 +943,7 @@ texture_region_size = Vector2i(64, 64)
 [sub_resource type="TileSet" id="TileSet_4c57u"]
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 2
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "grass"
 terrain_set_0/terrain_0/color = Color(0.4456759, 0.23552248, 0.7625647, 1)
@@ -961,6 +961,7 @@ radius = 111.16204
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_1bvp3")
+player_scene = ExtResource("13_ycdy4")
 
 [node name="TileMap" type="TileMap" parent="." groups=["obstacles"]]
 tile_set = SubResource("TileSet_4c57u")
@@ -1005,6 +1006,10 @@ text = "SERVER"
 layout_mode = 2
 text = "CLIENT"
 
+[node name="Button" type="Button" parent="GUI/Network UI/VBoxContainer"]
+layout_mode = 2
+text = "START"
+
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
 visible = false
 color = Color(0.9705389, 0.61600065, 0.5157682, 1)
@@ -1013,9 +1018,7 @@ blend_mode = 1
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("uid://fu1amsumtj2d")
-spawn_path = NodePath("..")
-script = ExtResource("12_dg77c")
-network_player = ExtResource("13_ycdy4")
+spawn_path = NodePath("../Players")
 
 [node name="Spawn_points" type="Node2D" parent="."]
 
@@ -1031,9 +1034,18 @@ position = Vector2(-341, 437)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn_points/Area2D2"]
 shape = SubResource("CircleShape2D_4c57u")
 
+[node name="Area2D3" type="Area2D" parent="Spawn_points"]
+position = Vector2(24, 290)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn_points/Area2D3"]
+shape = SubResource("CircleShape2D_4c57u")
+
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(770, 269)
 
+[node name="Players" type="Node2D" parent="."]
+
 [connection signal="pressed" from="GUI/Network UI/VBoxContainer/Server" to="GUI/Network UI" method="_on_server_pressed"]
 [connection signal="pressed" from="GUI/Network UI/VBoxContainer/Client" to="GUI/Network UI" method="_on_client_pressed"]
+[connection signal="pressed" from="GUI/Network UI/VBoxContainer/Button" to="GUI/Network UI" method="_on_button_pressed"]
 [connection signal="body_entered" from="Spawn_points/Area2D" to="." method="_on_area_2d_body_entered"]
