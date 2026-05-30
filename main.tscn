@@ -1,15 +1,12 @@
-[gd_scene load_steps=13 format=3 uid="uid://cjeqmkp2j4c8g"]
+[gd_scene load_steps=12 format=3 uid="uid://cjeqmkp2j4c8g"]
 
 [ext_resource type="Script" uid="uid://bh8omxonskg0n" path="res://main.gd" id="1_1bvp3"]
-[ext_resource type="Script" uid="uid://cvgtmpf5rbc66" path="res://capturable_base_manager.gd" id="2_kek77"]
-[ext_resource type="PackedScene" uid="uid://botxu41putvxb" path="res://actors/enemy.tscn" id="4_7mycd"]
-[ext_resource type="Script" uid="uid://n7ah77wwaimq" path="res://bullet_manager.gd" id="4_lquwl"]
-[ext_resource type="PackedScene" uid="uid://dii2viv58s8vi" path="res://actors/ally.tscn" id="5_lquwl"]
-[ext_resource type="PackedScene" uid="uid://cx6clcj31yxt4" path="res://capturable_base.tscn" id="6_7mycd"]
-[ext_resource type="PackedScene" uid="uid://dotol3rf7ax54" path="res://Map_AI.tscn" id="6_272bh"]
+[ext_resource type="Script" uid="uid://n7ah77wwaimq" path="res://weapons/bullet_manager.gd" id="4_lquwl"]
 [ext_resource type="Texture2D" uid="uid://b3bpi5odffnp3" path="res://kenney_top-down-shooter/Tilesheet/tilesheet_complete.png" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://b0boexfo4c631" path="res://UI/gui.tscn" id="9_kek77"]
-[ext_resource type="Script" uid="uid://b8urixrjqfjq4" path="res://pathfinding.gd" id="10_4c57u"]
+[ext_resource type="Script" uid="uid://cfj870m8kwnrw" path="res://Network/network_ui.gd" id="11_efxa6"]
+[ext_resource type="Script" uid="uid://btp626y1mqqrd" path="res://Network/multiplayer_spawner.gd" id="12_dg77c"]
+[ext_resource type="PackedScene" uid="uid://fu1amsumtj2d" path="res://actors/player.tscn" id="13_ycdy4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kek77"]
 texture = ExtResource("8_5vw27")
@@ -956,6 +953,12 @@ terrain_set_0/terrain_2/name = "Walls"
 terrain_set_0/terrain_2/color = Color(0.46875, 0.5, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_kek77")
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_kek77"]
+radius = 113.265175
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4c57u"]
+radius = 111.16204
+
 [node name="Main" type="Node2D"]
 script = ExtResource("1_1bvp3")
 
@@ -974,65 +977,63 @@ position = Vector2(346, 245)
 position_smoothing_enabled = true
 rotation_smoothing_enabled = true
 
-[node name="Pathfinding" type="Node2D" parent="."]
-script = ExtResource("10_4c57u")
-
-[node name="CapturableBaseManager" type="Node2D" parent="."]
-script = ExtResource("2_kek77")
-
-[node name="CapturableBase" parent="CapturableBaseManager" instance=ExtResource("6_7mycd")]
-position = Vector2(480, 287)
-
-[node name="CapturableBase2" parent="CapturableBaseManager" instance=ExtResource("6_7mycd")]
-position = Vector2(1317, 288)
-
-[node name="CapturableBase3" parent="CapturableBaseManager" instance=ExtResource("6_7mycd")]
-position = Vector2(2021, 288)
-
 [node name="BulletManager" type="Node2D" parent="."]
 position = Vector2(-35, -26)
 script = ExtResource("4_lquwl")
 
-[node name="AllyMapAI" parent="." instance=ExtResource("6_272bh")]
-team_name = 0
-unit = ExtResource("5_lquwl")
-
-[node name="EnemyMapAI" parent="." instance=ExtResource("6_272bh")]
-base_capture_start_order = 1
-team_name = 1
-unit = ExtResource("4_7mycd")
-
-[node name="AllyRespawnPoints" type="Node2D" parent="."]
-
-[node name="Marker2D" type="Marker2D" parent="AllyRespawnPoints"]
-position = Vector2(-307, -3)
-
-[node name="Marker2D2" type="Marker2D" parent="AllyRespawnPoints"]
-position = Vector2(-415, 182)
-
-[node name="Marker2D3" type="Marker2D" parent="AllyRespawnPoints"]
-position = Vector2(-405, 320)
-
-[node name="Marker2D4" type="Marker2D" parent="AllyRespawnPoints"]
-position = Vector2(-242, 581)
-
-[node name="EnemyRespawnPoints" type="Node2D" parent="."]
-
-[node name="Marker2D5" type="Marker2D" parent="EnemyRespawnPoints"]
-position = Vector2(2838, 144)
-
-[node name="Marker2D6" type="Marker2D" parent="EnemyRespawnPoints"]
-position = Vector2(2957, 215)
-
-[node name="Marker2D7" type="Marker2D" parent="EnemyRespawnPoints"]
-position = Vector2(2960, 372)
-
-[node name="Marker2D8" type="Marker2D" parent="EnemyRespawnPoints"]
-position = Vector2(2828, 448)
-
 [node name="GUI" parent="." instance=ExtResource("9_kek77")]
 
+[node name="Network UI" type="Control" parent="GUI"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 49.0
+offset_top = 130.0
+offset_right = 49.0
+offset_bottom = 130.0
+script = ExtResource("11_efxa6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/Network UI"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Server" type="Button" parent="GUI/Network UI/VBoxContainer"]
+layout_mode = 2
+text = "SERVER"
+
+[node name="Client" type="Button" parent="GUI/Network UI/VBoxContainer"]
+layout_mode = 2
+text = "CLIENT"
+
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
+visible = false
 color = Color(0.9705389, 0.61600065, 0.5157682, 1)
 energy = 2.0
 blend_mode = 1
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://fu1amsumtj2d")
+spawn_path = NodePath("..")
+script = ExtResource("12_dg77c")
+network_player = ExtResource("13_ycdy4")
+
+[node name="Spawn_points" type="Node2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="Spawn_points"]
+position = Vector2(-350, 127)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn_points/Area2D"]
+shape = SubResource("CircleShape2D_kek77")
+
+[node name="Area2D2" type="Area2D" parent="Spawn_points"]
+position = Vector2(-341, 437)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn_points/Area2D2"]
+shape = SubResource("CircleShape2D_4c57u")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(770, 269)
+
+[connection signal="pressed" from="GUI/Network UI/VBoxContainer/Server" to="GUI/Network UI" method="_on_server_pressed"]
+[connection signal="pressed" from="GUI/Network UI/VBoxContainer/Client" to="GUI/Network UI" method="_on_client_pressed"]
+[connection signal="body_entered" from="Spawn_points/Area2D" to="." method="_on_area_2d_body_entered"]

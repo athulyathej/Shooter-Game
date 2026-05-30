@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dlnb8mmgjx14m" path="res://actors/health.tscn" id="4_34jws"]
 [ext_resource type="PackedScene" uid="uid://ccisosndbjhq6" path="res://weapons/weapon.tscn" id="4_u1dkd"]
 [ext_resource type="Script" uid="uid://ctsuyuepl5etq" path="res://actors/ai.gd" id="5_u1dkd"]
-[ext_resource type="PackedScene" uid="uid://hdyc1advq2lr" path="res://team.tscn" id="6_dpeei"]
+[ext_resource type="PackedScene" uid="uid://hdyc1advq2lr" path="res://pathfinding/team.tscn" id="6_dpeei"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(23, 45)

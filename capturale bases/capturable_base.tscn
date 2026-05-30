@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://cx6clcj31yxt4"]
 
-[ext_resource type="Script" uid="uid://ck36efjmntume" path="res://capturable_base.gd" id="1_6q8rx"]
+[ext_resource type="Script" uid="uid://ck36efjmntume" path="res://capturale bases/capturable_base.gd" id="1_6q8rx"]
 [ext_resource type="Texture2D" uid="uid://b3bpi5odffnp3" path="res://kenney_top-down-shooter/Tilesheet/tilesheet_complete.png" id="2_ybunu"]
-[ext_resource type="PackedScene" uid="uid://hdyc1advq2lr" path="res://team.tscn" id="3_lr4wm"]
+[ext_resource type="PackedScene" uid="uid://hdyc1advq2lr" path="res://pathfinding/team.tscn" id="3_lr4wm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_auvsh"]
 size = Vector2(327, 315)

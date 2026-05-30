@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GlobalSignals="*res://globals/GlobalSignals.gd"
+HighLevelNetworkHandler="*res://Network/high_level_network_handler.gd"
 
 [input]
 

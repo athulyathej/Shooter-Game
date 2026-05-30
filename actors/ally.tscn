@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dlnb8mmgjx14m" path="res://actors/health.tscn" id="3_p5kws"]
 [ext_resource type="PackedScene" uid="uid://ccisosndbjhq6" path="res://weapons/weapon.tscn" id="4_ow4lk"]
 [ext_resource type="Script" uid="uid://ctsuyuepl5etq" path="res://actors/ai.gd" id="5_7trm2"]
-[ext_resource type="PackedScene" uid="uid://hdyc1advq2lr" path="res://team.tscn" id="6_sewne"]
+[ext_resource type="PackedScene" uid="uid://hdyc1advq2lr" path="res://pathfinding/team.tscn" id="6_sewne"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_edr0o"]
 
