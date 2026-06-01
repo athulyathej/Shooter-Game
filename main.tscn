@@ -1,8 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://cjeqmkp2j4c8g"]
+[gd_scene load_steps=15 format=3 uid="uid://cjeqmkp2j4c8g"]
 
 [ext_resource type="Script" uid="uid://bh8omxonskg0n" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="Script" uid="uid://n7ah77wwaimq" path="res://weapons/bullet_manager.gd" id="4_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="7_272bh"]
 [ext_resource type="Texture2D" uid="uid://b3bpi5odffnp3" path="res://kenney_top-down-shooter/Tilesheet/tilesheet_complete.png" id="8_5vw27"]
+[ext_resource type="Texture2D" uid="uid://bxns3346nrv2q" path="res://kenney_top-down-shooter/clockwise-rotation (1).svg" id="8_kek77"]
+[ext_resource type="Texture2D" uid="uid://qdj40bg0r67a" path="res://kenney_top-down-shooter/shotgun-rounds.svg" id="9_4c57u"]
 [ext_resource type="PackedScene" uid="uid://b0boexfo4c631" path="res://UI/gui.tscn" id="9_kek77"]
 [ext_resource type="Script" uid="uid://cfj870m8kwnrw" path="res://Network/network_ui.gd" id="11_efxa6"]
 [ext_resource type="PackedScene" uid="uid://fu1amsumtj2d" path="res://actors/player.tscn" id="13_ycdy4"]
@@ -942,7 +945,7 @@ texture_region_size = Vector2i(64, 64)
 
 [sub_resource type="TileSet" id="TileSet_4c57u"]
 tile_size = Vector2i(64, 64)
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 3
 physics_layer_0/collision_mask = 2
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "grass"
@@ -952,6 +955,18 @@ terrain_set_0/terrain_1/color = Color(0, 0.52327085, 0.39276874, 1)
 terrain_set_0/terrain_2/name = "Walls"
 terrain_set_0/terrain_2/color = Color(0.46875, 0.5, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_kek77")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c57u"]
+bg_color = Color(0, 0, 0, 0.33333334)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kek77"]
 radius = 113.265175
@@ -994,24 +1009,105 @@ offset_bottom = 130.0
 script = ExtResource("11_efxa6")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="GUI/Network UI"]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+offset_left = 290.0
+offset_top = 73.0
+offset_right = 673.0
+offset_bottom = 320.0
 
 [node name="Server" type="Button" parent="GUI/Network UI/VBoxContainer"]
 layout_mode = 2
-text = "SERVER"
+size_flags_vertical = 3
+text = "HOST"
 
 [node name="Client" type="Button" parent="GUI/Network UI/VBoxContainer"]
 layout_mode = 2
-text = "CLIENT"
+size_flags_vertical = 3
+text = "JOIN"
 
-[node name="Button" type="Button" parent="GUI/Network UI/VBoxContainer"]
+[node name="LineEdit" type="LineEdit" parent="GUI/Network UI/VBoxContainer"]
+visible = false
 layout_mode = 2
+placeholder_text = "Type host IP"
+alignment = 1
+
+[node name="hotspot_force_start" type="Button" parent="GUI/Network UI/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+text = "DIRECT JOIN"
+
+[node name="Label" type="Label" parent="GUI/Network UI/VBoxContainer"]
+layout_mode = 2
+text = "Official Roster"
+horizontal_alignment = 1
+
+[node name="Start" type="Button" parent="GUI/Network UI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
 text = "START"
 
+[node name="Virtual Joystick" parent="GUI" instance=ExtResource("7_272bh")]
+offset_left = 41.0
+offset_top = -300.0
+offset_right = 341.0
+offset_bottom = 0.0
+
+[node name="Virtual Joystick2" parent="GUI" instance=ExtResource("7_272bh")]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -350.0
+offset_top = -300.0
+offset_right = -50.0
+offset_bottom = 0.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+clampzone_size = 100.0
+use_input_actions = false
+output_action = "shoot"
+
+[node name="Panel" type="Panel" parent="GUI"]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -137.0
+offset_top = -35.0
+offset_right = -63.0
+offset_bottom = 39.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4c57u")
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="GUI/Panel"]
+position = Vector2(14, 12)
+scale = Vector2(0.09374997, 0.09960937)
+texture_normal = ExtResource("8_kek77")
+action = "weapon_1"
+
+[node name="Panel2" type="Panel" parent="GUI"]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -194.0
+offset_right = -74.0
+offset_bottom = -120.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4c57u")
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="GUI/Panel2"]
+position = Vector2(12, 11)
+scale = Vector2(0.09374997, 0.09960937)
+texture_normal = ExtResource("9_4c57u")
+action = "reload"
+
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
-visible = false
 color = Color(0.9705389, 0.61600065, 0.5157682, 1)
 energy = 2.0
 blend_mode = 1
@@ -1047,5 +1143,6 @@ position = Vector2(770, 269)
 
 [connection signal="pressed" from="GUI/Network UI/VBoxContainer/Server" to="GUI/Network UI" method="_on_server_pressed"]
 [connection signal="pressed" from="GUI/Network UI/VBoxContainer/Client" to="GUI/Network UI" method="_on_client_pressed"]
-[connection signal="pressed" from="GUI/Network UI/VBoxContainer/Button" to="GUI/Network UI" method="_on_button_pressed"]
+[connection signal="pressed" from="GUI/Network UI/VBoxContainer/hotspot_force_start" to="GUI/Network UI" method="_on_hotspot_force_start_pressed"]
+[connection signal="pressed" from="GUI/Network UI/VBoxContainer/Start" to="GUI/Network UI" method="_on_button_pressed"]
 [connection signal="body_entered" from="Spawn_points/Area2D" to="." method="_on_area_2d_body_entered"]

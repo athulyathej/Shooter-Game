@@ -23,8 +23,9 @@ func _process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
 	
-	if not current_weapon.semi_auto and Input.is_action_pressed("shoot"):
-		current_weapon.rpc("shoot", get_global_mouse_position())
+	
+	if Input.is_action_pressed("shoot"):
+		current_weapon.rpc("shoot")
 	
 	if current_weapon.current_ammo == 0 and !current_weapon.reloading:
 		await current_weapon.animation_player.animation_finished
@@ -45,13 +46,14 @@ func reload():
 
 
 @rpc("any_peer", "call_local")
-func switch_weapon(weapon_index: int):
-	if weapons[weapon_index] == current_weapon:
-		return
+func switch_weapon():
+	#if weapons[weapon_index] == current_weapon:
+		#return
 	
 	current_weapon.hide()
-	weapons[weapon_index].show()
-	current_weapon = weapons[weapon_index]
+	weapon_index += 1
+	weapons[weapon_index % weapons.size()].show()
+	current_weapon = weapons[weapon_index % weapons.size()]
 	emit_signal("weapon_changed", current_weapon)
 
 
@@ -59,14 +61,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():
 		return
 	
-	if current_weapon.semi_auto and event.is_action_released("shoot"):
-		#current_weapon.shoot()
-		current_weapon.rpc("shoot", get_global_mouse_position())
-	elif event.is_action_released("reload"):
-		current_weapon.start_reload()
+	#if current_weapon.semi_auto and event.is_action_released("shoot"):
+		#current_weapon.rpc("shoot")
+	if event.is_action_released("reload"):
+		current_weapon.rpc("start_reload")
 	elif event.is_action_released("weapon_1"):
-		#switch_weapon(weapons[0])
-		rpc("switch_weapon", 0)
-	elif event.is_action_released("weapon_2"):
-		#switch_weapon(weapons[1])
-		rpc("switch_weapon", 1)
+		rpc("switch_weapon")
+	#elif event.is_action_released("weapon_2"):
+		#rpc("switch_weapon")

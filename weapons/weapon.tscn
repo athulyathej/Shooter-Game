@@ -226,6 +226,9 @@ texture = ExtResource("3_56jbq")
 [node name="EndofGun" type="Marker2D" parent="."]
 position = Vector2(15, 0)
 
+[node name="GunDirection" type="Marker2D" parent="."]
+position = Vector2(27, 0)
+
 [node name="AttackCooldown" type="Timer" parent="."]
 wait_time = 0.5
 one_shot = true

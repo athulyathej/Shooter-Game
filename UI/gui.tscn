@@ -45,6 +45,47 @@ layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
+[node name="HealthSection" type="CenterContainer" parent="MarginContainer/Rows/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HealthBar" type="ProgressBar" parent="MarginContainer/Rows/TopRow/HealthSection"]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.69803923, 0.24313726, 0.22745098, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_nxmp4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_epgl5")
+show_percentage = false
+
+[node name="AmmoSection" type="HBoxContainer" parent="MarginContainer/Rows/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+alignment = 2
+
+[node name="currentAmmo" type="Label" parent="MarginContainer/Rows/TopRow/AmmoSection"]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_epgl5")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sj6ny")
+text = "30"
+
+[node name="Label" type="Label" parent="MarginContainer/Rows/TopRow/AmmoSection"]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_epgl5")
+theme_override_font_sizes/font_size = 36
+text = "/"
+
+[node name="MaxAmmo" type="Label" parent="MarginContainer/Rows/TopRow/AmmoSection"]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_epgl5")
+theme_override_font_sizes/font_size = 36
+text = "30"
+
 [node name="MiddleRow" type="HBoxContainer" parent="MarginContainer/Rows"]
 layout_mode = 2
 size_flags_vertical = 3
@@ -55,44 +96,3 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
-
-[node name="HealthSection" type="CenterContainer" parent="MarginContainer/Rows/BottomRow"]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="HealthBar" type="ProgressBar" parent="MarginContainer/Rows/BottomRow/HealthSection"]
-custom_minimum_size = Vector2(200, 30)
-layout_mode = 2
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.69803923, 0.24313726, 0.22745098, 1)
-theme_override_styles/background = SubResource("StyleBoxFlat_nxmp4")
-theme_override_styles/fill = SubResource("StyleBoxFlat_epgl5")
-show_percentage = false
-
-[node name="AmmoSection" type="HBoxContainer" parent="MarginContainer/Rows/BottomRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-alignment = 2
-
-[node name="currentAmmo" type="Label" parent="MarginContainer/Rows/BottomRow/AmmoSection"]
-layout_mode = 2
-theme_override_constants/outline_size = 5
-theme_override_fonts/font = ExtResource("1_epgl5")
-theme_override_font_sizes/font_size = 36
-theme_override_styles/focus = SubResource("StyleBoxEmpty_sj6ny")
-text = "30"
-
-[node name="Label" type="Label" parent="MarginContainer/Rows/BottomRow/AmmoSection"]
-layout_mode = 2
-theme_override_constants/outline_size = 5
-theme_override_fonts/font = ExtResource("1_epgl5")
-theme_override_font_sizes/font_size = 36
-text = "/"
-
-[node name="MaxAmmo" type="Label" parent="MarginContainer/Rows/BottomRow/AmmoSection"]
-layout_mode = 2
-theme_override_constants/outline_size = 5
-theme_override_fonts/font = ExtResource("1_epgl5")
-theme_override_font_sizes/font_size = 36
-text = "30"

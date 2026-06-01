@@ -1,11 +1,13 @@
 extends CanvasLayer
 
 
-@onready var health_bar: ProgressBar = $MarginContainer/Rows/BottomRow/HealthSection/HealthBar
-@onready var current_ammo: Label = $MarginContainer/Rows/BottomRow/AmmoSection/currentAmmo
-@onready var max_ammo: Label = $MarginContainer/Rows/BottomRow/AmmoSection/MaxAmmo
+@onready var health_bar: ProgressBar = $MarginContainer/Rows/TopRow/HealthSection/HealthBar
+@onready var current_ammo: Label = $MarginContainer/Rows/TopRow/AmmoSection/currentAmmo
+@onready var max_ammo: Label = $MarginContainer/Rows/TopRow/AmmoSection/MaxAmmo
 @onready var area_2d: Area2D = $"../Spawn_points/Area2D"
 @onready var marker_2d: Marker2D = $"../Marker2D"
+#@onready var virtual_joystick_2: VirtualJoystick = $"MarginContainer/Rows/BottomRow/MarginContainer/HBoxContainer/Virtual Joystick2"
+@onready var virtual_joystick_2: VirtualJoystick = $"Virtual Joystick2"
 
 
 var player: Player
@@ -16,12 +18,12 @@ func _process(_delta: float) -> void:
 
 
 func set_player(player: Player):
-	#if not is_multiplayer_authority():
-		#return
 	if self.player == player:
 		return
 		
 	self.player = player
+	
+	player.joystick_right = virtual_joystick_2
 	
 	
 	if not player.is_node_ready():

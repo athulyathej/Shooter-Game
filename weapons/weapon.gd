@@ -20,9 +20,7 @@ var reloading: bool = false
 @onready var attack_cooldown: Timer = $AttackCooldown
 @onready var animation_player: AnimationPlayer = $AnimationPlayer2
 @onready var muzzle_flash: Sprite2D = $muzzleFlash
-
-
-
+@onready var gun_direction: Marker2D = $GunDirection
 
 
 func _ready() -> void:
@@ -33,11 +31,13 @@ func _ready() -> void:
 func initialize(team: int):
 	self.team = team
 	
-	
+
+@rpc("any_peer", "call_local")
 func start_reload():
 	reloading = true
 	animation_player.play("reload")
 	muzzle_flash.hide()
+
 
 
 func _stop_reload():
@@ -55,9 +55,10 @@ func set_current_ammo(new_ammo: int):
 		emit_signal("weapon_fired", current_ammo)
 
 @rpc("any_peer", "call_local")
-func shoot(target_position: Vector2):
+func shoot():
 	if current_ammo != 0 and attack_cooldown.is_stopped() and Bullet != null and !reloading:
 		var bullet_instance = Bullet.instantiate()
+		var target_position = gun_direction.global_position
 		#var target = get_global_mouse_position()
 		var direction = (target_position - global_position).normalized()
 	
