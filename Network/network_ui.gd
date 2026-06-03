@@ -1,11 +1,13 @@
 extends Control
 
-@onready var label: Label = $VBoxContainer/Label
-@onready var server: Button = $VBoxContainer/Server
-@onready var line_edit: LineEdit = $VBoxContainer/LineEdit
-@onready var Direct_join_button: Button = $VBoxContainer/hotspot_force_start
-@onready var client: Button = $VBoxContainer/Client
-@onready var start_button: Button = $VBoxContainer/Start
+
+@onready var server: Button = $"Hosting UI/VBoxContainer/Server"
+@onready var client: Button = $"Hosting UI/VBoxContainer/Client"
+@onready var label: Label = $"Hosting UI/VBoxContainer/Label"
+@onready var start_button: Button = $"Hosting UI/VBoxContainer/Start"
+@onready var hosting_ui: Control = $"Hosting UI"
+@onready var ingame_ui: Control = $"Ingame UI"
+
 
 var broadcaster: PacketPeerUDP
 var broadcaster_timer: Timer
@@ -16,8 +18,6 @@ func _on_server_pressed() -> void:
 	var success = HighLevelNetworkHandler.start_server()
 	print("Server Start")
 	
-	
-	
 	if success:
 		var my_ip = get_true_ip()
 		server.text = "Host IP: " + my_ip
@@ -26,6 +26,8 @@ func _on_server_pressed() -> void:
 		start_broadcasting()
 		
 		start_button.show()
+		server.hide()
+		client.hide()
 
 func start_broadcasting():
 	broadcaster = PacketPeerUDP.new()
@@ -159,3 +161,14 @@ func sweep_subnet_for_host():
 		var target_ip = base_subnet + str(i)
 		broadcaster.set_dest_address(target_ip, 8910)
 		broadcaster.put_packet(message)
+
+
+func _on_exit_world_pressed() -> void:
+	if multiplayer.is_server():
+		multiplayer.multiplayer_peer.close()
+		multiplayer.multiplayer_peer = null
+	
+	if multiplayer.multiplayer_peer != null:
+		multiplayer.multiplayer_peer.close()
+		multiplayer.multiplayer_peer = null
+	

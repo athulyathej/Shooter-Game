@@ -3,7 +3,7 @@ class_name Player
 
 
 signal player_health_changed(new_health)
-signal died(time)
+signal died
 
 
 @export var speed = 200
@@ -16,8 +16,12 @@ signal died(time)
 @onready var weapon_manager: Node2D = $WeaponManager
 @onready var camera_transform: RemoteTransform2D = $CameraTransform
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var footsteps_sfx: AudioStreamPlayer2D = $FootstepsSFX
 
 
+const TIME_BETWEEN_STEPS = 0.4
+
+var step_cooldown = 0.0
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
@@ -67,25 +71,28 @@ func _ready() -> void:
 	else:
 		if flashlight != null:
 			flashlight.queue_free()
-		print(canvas_mat)
 		if canvas_mat != null:
 			canvas_mat.light_mode = CanvasItemMaterial.LIGHT_MODE_NORMAL
-			print("hello")
+	
 	
 
-func spawn(point):
-	global_position = point
+#func spawn(point):
+	#global_position = point
+
 
 func get_input():
 	var input_dir = Input.get_vector("ui_left","ui_right","ui_up","ui_down")
 	velocity = input_dir * speed
+	
+	
 	
 	if not is_multiplayer_authority(): return
 	
 	
 	if joystick_right and joystick_right.is_pressed:
 		rotation = joystick_right.output.angle()
-	
+
+
 func _physics_process(delta: float) -> void:
 	if is_multiplayer_authority():
 	
@@ -95,9 +102,19 @@ func _physics_process(delta: float) -> void:
 		sync_position = global_position
 	
 	else:
+		var old_position = global_position
 		global_position = global_position.lerp(sync_position, 20 * delta)
-
-
+		velocity = (global_position - old_position) / delta
+	
+	if velocity.length() > 10:
+		step_cooldown -= delta
+		
+		if step_cooldown <= 0.0:
+			footsteps_sfx.pitch_scale = randf_range(0.8, 1.2)
+			
+			footsteps_sfx.play()
+			
+			step_cooldown = TIME_BETWEEN_STEPS
 
 func set_camera_transform(camera_path: NodePath):
 	if camera_transform != null:
@@ -115,16 +132,4 @@ func handle_hit():
 		die()
 		
 func die():
-	emit_signal("died", 3)
-	sprite_2d.hide()
-	
-	$CollisionShape2D.set_deferred("disabled", true)
-	
-	weapon_manager.queue_free()
-	set_process(false)
-	set_physics_process(false)
-	
-	await get_tree().create_timer(3.0).timeout
-	
-	if multiplayer.is_server():
-		queue_free()
+	GlobalSignals.emit_signal("player_died", name.to_int())

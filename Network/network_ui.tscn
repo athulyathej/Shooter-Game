@@ -1,0 +1,49 @@
+[gd_scene load_steps=2 format=3 uid="uid://djro6e1o8ru3y"]
+
+[ext_resource type="Script" uid="uid://cfj870m8kwnrw" path="res://Network/network_ui.gd" id="1_i7ft1"]
+
+[node name="Network UI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 49.0
+offset_top = 130.0
+offset_right = 49.0
+offset_bottom = 130.0
+script = ExtResource("1_i7ft1")
+
+[node name="Hosting UI" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Hosting UI"]
+layout_mode = 1
+offset_left = 290.0
+offset_top = 73.0
+offset_right = 673.0
+offset_bottom = 320.0
+
+[node name="Server" type="Button" parent="Hosting UI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.7065779, 0.9742593, 0.29978085, 1)
+text = "HOST"
+
+[node name="Client" type="Button" parent="Hosting UI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "JOIN"
+
+[node name="Label" type="Label" parent="Hosting UI/VBoxContainer"]
+layout_mode = 2
+text = "Official Roster"
+horizontal_alignment = 1
+
+[node name="Start" type="Button" parent="Hosting UI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "START"
+
+[connection signal="pressed" from="Hosting UI/VBoxContainer/Server" to="." method="_on_server_pressed"]
+[connection signal="pressed" from="Hosting UI/VBoxContainer/Client" to="." method="_on_client_pressed"]
+[connection signal="pressed" from="Hosting UI/VBoxContainer/Start" to="." method="_on_button_pressed"]

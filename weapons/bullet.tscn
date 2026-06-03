@@ -1,7 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://bqtjmmiw7eq4l"]
+[gd_scene load_steps=14 format=3 uid="uid://bqtjmmiw7eq4l"]
 
 [ext_resource type="Texture2D" uid="uid://c84g830x3xsi" path="res://kenney_top-down-shooter/Spritesheet/sheet_tanks.png" id="1_v7oki"]
 [ext_resource type="Script" uid="uid://d2555u3q7x6hm" path="res://weapons/bullet.gd" id="1_v8qja"]
+[ext_resource type="AudioStream" uid="uid://dmqoexc7iya0y" path="res://Sounds/u_68csiaifb5-bulletimpact2-442718.mp3" id="3_qmlw1"]
+[ext_resource type="AudioStream" uid="uid://d3opi816qnsej" path="res://Sounds/u_68csiaifb5-bulletimpact3-442719.mp3" id="4_aiwxg"]
+[ext_resource type="AudioStream" uid="uid://c4383unhb7mjb" path="res://Sounds/dev_guy-bullet-gunshot-impact-390253.mp3" id="5_bu2ll"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v8qja"]
 size = Vector2(6, 8)
@@ -14,6 +17,28 @@ colors = PackedColorArray(0.83843315, 0.83506256, 0, 1, 0, 0, 0, 1)
 gradient = SubResource("Gradient_l3ktd")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_6j2x7"]
+resource_local_to_scene = true
+colors = PackedColorArray(0.40017626, 0.034198016, 2.4065375e-07, 1, 0.60299593, 0, 0.086291395, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6j2x7"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_wp4et"]
+colors = PackedColorArray(0.23527122, 0.13158444, 0, 1, 0.4, 0.27058825, 0, 0.83137256)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pkiqv"]
+random_pitch = 1.1
+streams_count = 2
+stream_0/stream = ExtResource("3_qmlw1")
+stream_1/stream = ExtResource("4_aiwxg")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_w4brd"]
+random_pitch = 1.5
+random_volume_offset_db = 1.19
+streams_count = 1
+stream_0/stream = ExtResource("5_bu2ll")
 
 [node name="Bullet" type="Area2D"]
 collision_mask = 2
@@ -41,6 +66,49 @@ position = Vector2(-9.536743e-07, -4.7683716e-07)
 scale = Vector2(0.578125, 0.4576823)
 energy = 0.22
 texture = SubResource("GradientTexture2D_6j2x7")
+
+[node name="BloodParticle" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 25
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.36
+randomness = 0.23
+direction = Vector2(-1, 0)
+spread = 65.57
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+angular_velocity_min = 20.33
+angular_velocity_max = 370.29
+damping_min = 54.286
+damping_max = 100.0
+scale_amount_max = 15.0
+color_ramp = SubResource("Gradient_6j2x7")
+
+[node name="DustParticles" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_6j2x7")
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+direction = Vector2(-1, 0)
+spread = 65.16
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+angular_velocity_min = 42.7
+angular_velocity_max = 392.4
+damping_min = 85.714
+damping_max = 97.143
+scale_amount_max = 10.0
+color_ramp = SubResource("Gradient_wp4et")
+
+[node name="PlayerHitSFX" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_pkiqv")
+
+[node name="ObstacleHitSFX" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_w4brd")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="KillTimer" to="." method="_on_kill_timer_timeout"]

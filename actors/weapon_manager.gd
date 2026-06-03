@@ -42,14 +42,12 @@ func get_current_weapon() -> Weapon:
 	return current_weapon
 
 func reload():
-	current_weapon.start_reload()
+	current_weapon.rpc("start_reload")
 
 
 @rpc("any_peer", "call_local")
 func switch_weapon():
-	#if weapons[weapon_index] == current_weapon:
-		#return
-	
+	current_weapon.switch_weapon_sfx.play()
 	current_weapon.hide()
 	weapon_index += 1
 	weapons[weapon_index % weapons.size()].show()
@@ -61,11 +59,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():
 		return
 	
-	#if current_weapon.semi_auto and event.is_action_released("shoot"):
-		#current_weapon.rpc("shoot")
 	if event.is_action_released("reload"):
 		current_weapon.rpc("start_reload")
 	elif event.is_action_released("weapon_1"):
 		rpc("switch_weapon")
-	#elif event.is_action_released("weapon_2"):
-		#rpc("switch_weapon")

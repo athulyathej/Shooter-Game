@@ -28,6 +28,16 @@ func _on_kill_timer_timeout() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("handle_hit"):
-	#	if body.has_method("get_team") and body.get_team() != team:
-			body.handle_hit()
+		#if body.has_method("get_team") and body.get_team() != team:
+		body.handle_hit()
+		$BloodParticle.emitting = true
+		$PlayerHitSFX.play()
+	else:
+		$DustParticles.emitting = true
+		$ObstacleHitSFX.play()
+	
+	$Sprite2D.hide()
+	$CollisionShape2D.set_deferred("disabled", true)
+	speed = 0
+	await get_tree().create_timer(0.5).timeout
 	queue_free()

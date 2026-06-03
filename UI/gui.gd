@@ -6,8 +6,7 @@ extends CanvasLayer
 @onready var max_ammo: Label = $MarginContainer/Rows/TopRow/AmmoSection/MaxAmmo
 @onready var area_2d: Area2D = $"../Spawn_points/Area2D"
 @onready var marker_2d: Marker2D = $"../Marker2D"
-#@onready var virtual_joystick_2: VirtualJoystick = $"MarginContainer/Rows/BottomRow/MarginContainer/HBoxContainer/Virtual Joystick2"
-@onready var virtual_joystick_2: VirtualJoystick = $"Virtual Joystick2"
+@onready var virtual_joystick_2: VirtualJoystick = $"Mobile UI/Virtual Joystick2"
 
 
 var player: Player

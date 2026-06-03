@@ -18,7 +18,6 @@ func spawn_player(id: int) -> void:
 	var spawn_node = get_node(spawn_path)
 	
 	spawn_node.call_deferred("add_child", player)
-	#player.connect("died", self.spawn_player,id)
 
 
 func add_host_player():

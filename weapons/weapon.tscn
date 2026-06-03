@@ -1,9 +1,13 @@
-[gd_scene load_steps=11 format=3 uid="uid://ccisosndbjhq6"]
+[gd_scene load_steps=20 format=3 uid="uid://ccisosndbjhq6"]
 
 [ext_resource type="Script" uid="uid://c3or842jpmaf" path="res://weapons/weapon.gd" id="1_jfcw2"]
 [ext_resource type="PackedScene" uid="uid://bqtjmmiw7eq4l" path="res://weapons/bullet.tscn" id="2_56jbq"]
 [ext_resource type="Texture2D" uid="uid://6qj6lnfbgwix" path="res://kenney_top-down-shooter/PNG/weapon_silencer.png" id="3_56jbq"]
 [ext_resource type="Texture2D" uid="uid://co1nljoooeoq5" path="res://kenney_top-down-shooter/Tilesheet/towerDefense_tilesheet.png" id="3_aprtd"]
+[ext_resource type="AudioStream" uid="uid://uyuw8tehpb3r" path="res://Sounds/freesound_community-shoot-1-81135.mp3" id="5_aprtd"]
+[ext_resource type="AudioStream" uid="uid://do0slajrse33y" path="res://Sounds/freesound_community-shoot-5-102360.mp3" id="6_fnyra"]
+[ext_resource type="AudioStream" uid="uid://b067glpn4bq7p" path="res://Sounds/freesound_community-1911-reload-6248.mp3" id="7_rchr3"]
+[ext_resource type="AudioStream" uid="uid://bvck44rj6uya2" path="res://Sounds/dragon-studio-gun-reload-504026.mp3" id="8_qey4g"]
 
 [sub_resource type="Gradient" id="Gradient_56jbq"]
 offsets = PackedFloat32Array(0.093333334, 0.7866667)
@@ -216,6 +220,30 @@ _data = {
 &"reload": SubResource("Animation_56jbq")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_56jbq"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_aprtd"]
+offsets = PackedFloat32Array(0, 0.7826087, 1)
+colors = PackedColorArray(0.59786326, 0.2521006, 0.016625613, 1, 0.9001376, 0.7794861, 0.19702435, 1, 0.83137256, 0.9098039, 0, 1)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ffbw6"]
+random_pitch = 1.5
+streams_count = 2
+stream_0/stream = ExtResource("5_aprtd")
+stream_1/stream = ExtResource("6_fnyra")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_u3m4l"]
+random_pitch = 1.3
+streams_count = 2
+stream_0/stream = ExtResource("7_rchr3")
+stream_1/stream = ExtResource("7_rchr3")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_rchr3"]
+random_pitch = 1.2
+streams_count = 1
+stream_0/stream = ExtResource("8_qey4g")
+
 [node name="Weapon" type="Node2D"]
 script = ExtResource("1_jfcw2")
 Bullet = ExtResource("2_56jbq")
@@ -251,3 +279,39 @@ root_node = NodePath("../..")
 libraries = {
 &"": SubResource("AnimationLibrary_2hs0m")
 }
+
+[node name="MuzzleParticles" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_56jbq")
+position = Vector2(13, 0)
+emitting = false
+lifetime = 0.11
+one_shot = true
+explosiveness = 0.67
+randomness = 0.2
+spread = 69.43
+gravity = Vector2(0, 0)
+initial_velocity_min = 399.3
+initial_velocity_max = 399.3
+scale_amount_min = 0.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_aprtd")
+
+[node name="ShootSFX" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_ffbw6")
+max_distance = 1000.0
+attenuation = 0.5176324
+max_polyphony = 5
+panning_strength = 0.9
+
+[node name="SwitchWeaponSFX" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_u3m4l")
+volume_db = -5.0
+max_distance = 500.0
+attenuation = 2.0
+panning_strength = 0.9
+
+[node name="ReloadSFX" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_rchr3")
+max_distance = 400.0
+attenuation = 2.1435468
+panning_strength = 0.88

@@ -136,9 +136,6 @@ func _update_joystick(touch_position: Vector2) -> void:
 		else:
 			Input.action_release("shoot")
 	
-	if Input.is_action_pressed("shoot"):
-		print("shoot")
-	
 	if joystick_mode == Joystick_mode.FOLLOWING and touch_position.distance_to(center) > clampzone_size:
 		_move_base(touch_position - vector)
 	
