@@ -7,6 +7,7 @@ class_name Bullet
 
 var dir := Vector2.ZERO
 var team: int = -1
+var my_player: String = ""
 
 func _ready() -> void:
 	kill_timer.start()
@@ -29,13 +30,15 @@ func _on_kill_timer_timeout() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("handle_hit"):
 		#if body.has_method("get_team") and body.get_team() != team:
-		body.handle_hit()
+		if is_multiplayer_authority():
+			body.handle_hit(my_player)
 		$BloodParticle.emitting = true
 		$PlayerHitSFX.play()
 	else:
 		$DustParticles.emitting = true
 		$ObstacleHitSFX.play()
 	
+	print(my_player)
 	$Sprite2D.hide()
 	$CollisionShape2D.set_deferred("disabled", true)
 	speed = 0

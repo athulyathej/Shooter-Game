@@ -106,9 +106,11 @@ color_ramp = SubResource("Gradient_wp4et")
 
 [node name="PlayerHitSFX" type="AudioStreamPlayer2D" parent="."]
 stream = SubResource("AudioStreamRandomizer_pkiqv")
+bus = &"SFX"
 
 [node name="ObstacleHitSFX" type="AudioStreamPlayer2D" parent="."]
 stream = SubResource("AudioStreamRandomizer_w4brd")
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="KillTimer" to="." method="_on_kill_timer_timeout"]

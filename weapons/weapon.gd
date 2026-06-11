@@ -43,6 +43,7 @@ func start_reload():
 func _stop_reload():
 	reloading = false
 	current_ammo = max_ammo
+	muzzle_flash.hide()
 
 
 func set_current_ammo(new_ammo: int):
@@ -56,14 +57,14 @@ func set_current_ammo(new_ammo: int):
 
 
 @rpc("any_peer", "call_local")
-func shoot():
+func shoot(name):
 	if current_ammo != 0 and attack_cooldown.is_stopped() and Bullet != null and !reloading:
 		var bullet_instance = Bullet.instantiate()
 		var target_position = gun_direction.global_position
 		var direction = (target_position - global_position).normalized()
 	
 		#get_tree().current_scene.add_child(bullet_instance)
-		GlobalSignals.emit_signal("bullet_fired", bullet_instance, team, endof_gun.global_position, direction)
+		GlobalSignals.emit_signal("bullet_fired", bullet_instance, name, endof_gun.global_position, direction)
 		attack_cooldown.start()
 		animation_player.play("muzzle_flash")
 		$ShootSFX.play()

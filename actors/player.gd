@@ -3,7 +3,7 @@ class_name Player
 
 
 signal player_health_changed(new_health)
-signal died
+
 
 
 @export var speed = 200
@@ -13,15 +13,19 @@ signal died
 
 @onready var team: Node2D = $Team
 @onready var health_stat: Node2D = $Health
-@onready var weapon_manager: Node2D = $WeaponManager
 @onready var camera_transform: RemoteTransform2D = $CameraTransform
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var footsteps_sfx: AudioStreamPlayer2D = $FootstepsSFX
+@onready var name_label: Label = $NameLabel
+@onready var weapon_manager: Node2D = $Sprite2D/WeaponManager
+@onready var enemy_health_bar: ProgressBar = $EnemyHealthBar
 
 
 const TIME_BETWEEN_STEPS = 0.4
 
 var step_cooldown = 0.0
+
+
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
@@ -29,16 +33,25 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	weapon_manager.initialize(team.team)
-	
 	sync_position = global_position
 	
 	var flashlight = get_node_or_null("PointLight2D")
-	
-	
 	var canvas_mat = sprite_2d.material as CanvasItemMaterial
+	
+	var owner_id = get_multiplayer_authority()
+	
+	if HighLevelNetworkHandler.connected_players.has(owner_id):
+		
+		
+		var correct_name = HighLevelNetworkHandler.connected_players[owner_id]
+		name_label.text = correct_name
+		set_new_health_value(health_stat.health)
+	else:
+		name_label.text = "Player"
 	
 	if is_multiplayer_authority():
 		
+		connect("player_health_changed", self.set_new_health_value.rpc)
 		
 		var main_camera = get_tree().current_scene.get_node("Camera2D")
 		
@@ -51,7 +64,7 @@ func _ready() -> void:
 			gui.set_player(self)
 			
 		
-		var roaster = HighLevelNetworkHandler.connected_players.duplicate()
+		var roaster = HighLevelNetworkHandler.connected_players.keys()
 		
 		roaster.sort()
 		
@@ -61,6 +74,7 @@ func _ready() -> void:
 			var spawn_points = get_tree().current_scene.get_node("Spawn_points").get_children()
 			
 			global_position = spawn_points[my_index % spawn_points.size()].global_position
+			#name_label.text = HighLevelNetworkHandler.My_local_name
 		
 		if flashlight != null:
 			flashlight.show()
@@ -73,11 +87,6 @@ func _ready() -> void:
 			flashlight.queue_free()
 		if canvas_mat != null:
 			canvas_mat.light_mode = CanvasItemMaterial.LIGHT_MODE_NORMAL
-	
-	
-
-#func spawn(point):
-	#global_position = point
 
 
 func get_input():
@@ -90,7 +99,7 @@ func get_input():
 	
 	
 	if joystick_right and joystick_right.is_pressed:
-		rotation = joystick_right.output.angle()
+		sprite_2d.global_rotation = joystick_right.output.angle()
 
 
 func _physics_process(delta: float) -> void:
@@ -100,10 +109,11 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		
 		sync_position = global_position
-	
 	else:
 		var old_position = global_position
+		
 		global_position = global_position.lerp(sync_position, 20 * delta)
+		
 		velocity = (global_position - old_position) / delta
 	
 	if velocity.length() > 10:
@@ -125,11 +135,20 @@ func  get_team() -> int:
 	return team.team
 	
 	
-func handle_hit():
+func handle_hit(killer: String):
 	health_stat.health -= 20
 	emit_signal("player_health_changed", health_stat.health)
 	if health_stat.health <= 0:
-		die()
+		die(killer)
 		
-func die():
-	GlobalSignals.emit_signal("player_died", name.to_int())
+func die(killer):
+	GlobalSignals.emit_signal("player_died", name.to_int(), killer)
+
+@rpc("any_peer", "call_local", "reliable")
+func set_new_health_value(new_health: int):
+	var tween =  create_tween()
+	var style = enemy_health_bar.get_theme_stylebox("fill")
+	
+	tween.tween_property(enemy_health_bar, "value", new_health, 0.5)
+	tween.tween_property(style, "bg_color", Color(0.84, 0.16, 0.0, 1.0), 0.2)
+	tween.tween_property(style, "bg_color", Color(0.572, 0.111, 0.0, 1.0), 0.2)

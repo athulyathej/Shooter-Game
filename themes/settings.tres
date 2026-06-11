@@ -1,0 +1,29 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://bk2kxlcpcl78q"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_kneh8"]
+color = Color(0.7058824, 0.972549, 0.29803923, 1)
+grow_begin = -10.0
+thickness = 6
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_fskk4"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+color = Color(0.023529412, 0.3764706, 0.64705884, 1)
+grow_begin = -10.0
+grow_end = -10.0
+thickness = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d1tg8"]
+bg_color = Color(0, 0.77119327, 0.84372354, 1)
+border_width_bottom = 15
+border_color = Color(0, 0.6903822, 0.7080259, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[resource]
+HSlider/styles/grabber_area = SubResource("StyleBoxLine_kneh8")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxLine_kneh8")
+HSlider/styles/slider = SubResource("StyleBoxLine_fskk4")
+Panel/styles/panel = SubResource("StyleBoxFlat_d1tg8")

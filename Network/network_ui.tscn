@@ -1,49 +1,445 @@
-[gd_scene load_steps=2 format=3 uid="uid://djro6e1o8ru3y"]
+[gd_scene load_steps=15 format=3 uid="uid://djro6e1o8ru3y"]
 
 [ext_resource type="Script" uid="uid://cfj870m8kwnrw" path="res://Network/network_ui.gd" id="1_i7ft1"]
+[ext_resource type="FontFile" uid="uid://cs6ejnk3si66" path="res://kenney_top-down-shooter/RobotoMono-Regular.ttf" id="2_v7j37"]
+[ext_resource type="FontFile" uid="uid://dibim8eyljjgi" path="res://Fonts/Exo_2/Exo2-VariableFont_wght.ttf" id="2_xm71b"]
+[ext_resource type="Theme" uid="uid://j04xy1x3wxml" path="res://themes/button.tres" id="2_y34u7"]
+[ext_resource type="Texture2D" uid="uid://kxrge8hla6to" path="res://kenney_top-down-shooter/cog.svg" id="5_n5rm7"]
+[ext_resource type="Texture2D" uid="uid://sudtn38pok4s" path="res://kenney_top-down-shooter/sideswipe (1).svg" id="6_nrk3r"]
+[ext_resource type="Theme" uid="uid://bk2kxlcpcl78q" path="res://themes/settings.tres" id="7_nrk3r"]
+[ext_resource type="Script" uid="uid://ccc1scmlt7714" path="res://Network/music_control.gd" id="8_eyakf"]
+[ext_resource type="Texture2D" uid="uid://o5t775dpau7p" path="res://kenney_top-down-shooter/music-spell.svg" id="9_d1tg8"]
+[ext_resource type="Texture2D" uid="uid://24w5jl2btxy2" path="res://kenney_top-down-shooter/speaker.svg" id="10_ssje5"]
+
+[sub_resource type="Gradient" id="Gradient_hldpm"]
+offsets = PackedFloat32Array(0, 0.9102167)
+colors = PackedColorArray(0.24181163, 0.20586345, 0.99989885, 1, 0.1143396, 1.3669133e-05, 0.5863162, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n5rm7"]
+gradient = SubResource("Gradient_hldpm")
+fill = 1
+fill_from = Vector2(0.52991456, 0.508547)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nrk3r"]
+texture = SubResource("GradientTexture2D_n5rm7")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eyakf"]
+bg_color = Color(0.7058824, 0.972549, 0.29803923, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.3137255, 0.38039216, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [node name="Network UI" type="Control"]
 layout_mode = 3
-anchors_preset = 0
-offset_left = 49.0
-offset_top = 130.0
-offset_right = 49.0
-offset_bottom = 130.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_i7ft1")
 
 [node name="Hosting UI" type="Control" parent="."]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Hosting UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_y34u7")
+theme_override_styles/panel = SubResource("StyleBoxTexture_nrk3r")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Hosting UI"]
+custom_minimum_size = Vector2(400, 300)
 layout_mode = 1
-offset_left = 290.0
-offset_top = 73.0
-offset_right = 673.0
-offset_bottom = 320.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.0
+offset_top = -181.25
+offset_right = 264.0
+offset_bottom = 181.25
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
 
 [node name="Server" type="Button" parent="Hosting UI/VBoxContainer"]
+custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.7065779, 0.9742593, 0.29978085, 1)
-text = "HOST"
+theme = ExtResource("2_y34u7")
+theme_override_fonts/font = ExtResource("2_xm71b")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eyakf")
+text = "Host"
 
 [node name="Client" type="Button" parent="Hosting UI/VBoxContainer"]
+custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
-size_flags_vertical = 3
+theme = ExtResource("2_y34u7")
 text = "JOIN"
 
 [node name="Label" type="Label" parent="Hosting UI/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v7j37")
+theme_override_font_sizes/font_size = 26
 text = "Official Roster"
 horizontal_alignment = 1
 
 [node name="Start" type="Button" parent="Hosting UI/VBoxContainer"]
+custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
-size_flags_vertical = 3
+theme = ExtResource("2_y34u7")
+theme_override_fonts/font = ExtResource("2_v7j37")
+theme_override_font_sizes/font_size = 34
 text = "START"
+
+[node name="Game Start UI" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Game Start UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_y34u7")
+
+[node name="Option_close" type="Control" parent="Game Start UI/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Play" type="Button" parent="Game Start UI/Panel/Option_close"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -131.0
+offset_top = -39.5
+offset_right = 131.0
+offset_bottom = 39.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_y34u7")
+text = "Play Local"
+
+[node name="PlayerNameLabel" type="Label" parent="Game Start UI/Panel/Option_close"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -173.5
+offset_right = 130.0
+offset_bottom = -112.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_y34u7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Settings" type="Button" parent="Game Start UI/Panel/Option_close"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -113.0
+offset_top = 29.0
+offset_right = -30.0
+offset_bottom = 117.0
+grow_horizontal = 0
+theme_override_icons/icon = ExtResource("5_n5rm7")
+expand_icon = true
+
+[node name="Option" type="Control" parent="Game Start UI/Panel"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Back" type="Button" parent="Game Start UI/Panel/Option"]
+layout_mode = 1
+offset_left = 19.0
+offset_top = 19.0
+offset_right = 106.0
+offset_bottom = 101.0
+theme_override_icons/icon = ExtResource("6_nrk3r")
+expand_icon = true
+
+[node name="OptionsPanel" type="Panel" parent="Game Start UI/Panel/Option"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -287.0
+offset_top = -202.0
+offset_right = 262.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_nrk3r")
+
+[node name="Setiings" type="Label" parent="Game Start UI/Panel/Option/OptionsPanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 94.0
+grow_horizontal = 2
+theme = ExtResource("2_y34u7")
+theme_override_colors/font_color = Color(0.02290013, 0.37533766, 0.6457685, 1)
+theme_override_font_sizes/font_size = 56
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicControl" type="HSlider" parent="Game Start UI/Panel/Option/OptionsPanel"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 127.0
+offset_top = -77.0
+offset_right = -30.0
+offset_bottom = -61.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_nrk3r")
+max_value = 1.0
+step = 0.01
+value = 1.0
+script = ExtResource("8_eyakf")
+audio_bus_name = "Music"
+
+[node name="SFXControl" type="HSlider" parent="Game Start UI/Panel/Option/OptionsPanel"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 128.0
+offset_top = -33.0
+offset_right = -30.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_nrk3r")
+max_value = 1.0
+step = 0.01
+value = 1.0
+script = ExtResource("8_eyakf")
+audio_bus_name = "SFX"
+
+[node name="TextureRect" type="TextureRect" parent="Game Start UI/Panel/Option/OptionsPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -218.5
+offset_top = -87.0
+offset_right = -178.5
+offset_bottom = -47.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_d1tg8")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="Game Start UI/Panel/Option/OptionsPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -218.5
+offset_top = -46.0
+offset_right = -178.5
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_ssje5")
+expand_mode = 1
+
+[node name="Player Name" type="Label" parent="Game Start UI/Panel/Option/OptionsPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -261.5
+offset_top = 10.0
+offset_right = -141.5
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_nrk3r")
+theme_override_font_sizes/font_size = 20
+text = "Player Name:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Game Start UI/Panel/Option/OptionsPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -136.5
+offset_top = 11.0
+offset_right = -32.5
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_nrk3r")
+theme_override_font_sizes/font_size = 20
+text = "Player"
+vertical_alignment = 1
+
+[node name="ChangeNameButton" type="Button" parent="Game Start UI/Panel/Option/OptionsPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 81.5
+offset_top = 15.0
+offset_right = 246.25
+offset_bottom = 51.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "Change Name"
+
+[node name="ChangeNameEdit" type="TextEdit" parent="Game Start UI/Panel/Option/OptionsPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -137.5
+offset_top = 16.0
+offset_right = 3.5
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+placeholder_text = "Enter Name..."
+
+[node name="ConfirmName" type="Button" parent="Game Start UI/Panel/Option/OptionsPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 91.5
+offset_top = 16.0
+offset_right = 242.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "Confirm"
+
+[node name="Player_joined" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Player_joined"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_y34u7")
+
+[node name="LineEdit" type="LineEdit" parent="Player_joined"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -158.5
+offset_right = 130.0
+offset_bottom = -97.5
+grow_horizontal = 2
+grow_vertical = 2
+placeholder_text = "Enter Name..."
+alignment = 1
+
+[node name="EnterGame" type="Button" parent="Player_joined"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -131.0
+offset_top = -39.5
+offset_right = 131.0
+offset_bottom = 39.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_y34u7")
+text = "Enter Game"
 
 [connection signal="pressed" from="Hosting UI/VBoxContainer/Server" to="." method="_on_server_pressed"]
 [connection signal="pressed" from="Hosting UI/VBoxContainer/Client" to="." method="_on_client_pressed"]
 [connection signal="pressed" from="Hosting UI/VBoxContainer/Start" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Game Start UI/Panel/Option_close/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Game Start UI/Panel/Option_close/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Game Start UI/Panel/Option/Back" to="." method="_on_back_pressed"]
+[connection signal="value_changed" from="Game Start UI/Panel/Option/OptionsPanel/MusicControl" to="Game Start UI/Panel/Option/OptionsPanel/MusicControl" method="_on_value_changed"]
+[connection signal="value_changed" from="Game Start UI/Panel/Option/OptionsPanel/SFXControl" to="Game Start UI/Panel/Option/OptionsPanel/SFXControl" method="_on_value_changed"]
+[connection signal="pressed" from="Game Start UI/Panel/Option/OptionsPanel/ChangeNameButton" to="." method="_on_change_name_button_pressed"]
+[connection signal="pressed" from="Game Start UI/Panel/Option/OptionsPanel/ConfirmName" to="." method="_on_confirm_name_pressed"]
+[connection signal="pressed" from="Player_joined/EnterGame" to="." method="_on_enter_game_pressed"]

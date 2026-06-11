@@ -1,0 +1,81 @@
+[gd_scene load_steps=10 format=3 uid="uid://c571pn0edquq"]
+
+[ext_resource type="Script" uid="uid://cyju54rb71deg" path="res://grenade.gd" id="1_uxp8t"]
+[ext_resource type="Texture2D" uid="uid://brmnym4n6uf05" path="res://kenney_top-down-shooter/grenade.svg" id="2_xnnwk"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nq443"]
+bounce = 0.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ppvb2"]
+radius = 8.062258
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a6667"]
+radius = 100.07997
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_uxp8t"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_xnnwk"]
+colors = PackedColorArray(1, 0.821235, 0.7416531, 1, 0.9490196, 0.2509804, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_uxp8t"]
+offsets = PackedFloat32Array(0, 0.73195875)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xnnwk"]
+gradient = SubResource("Gradient_uxp8t")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Grenade" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_nq443")
+gravity_scale = 0.0
+script = ExtResource("1_uxp8t")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.036132816, 0.036132816)
+texture = ExtResource("2_xnnwk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ppvb2")
+
+[node name="ExplosionArea" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionArea"]
+shape = SubResource("CircleShape2D_a6667")
+
+[node name="BlastTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="BlastParticles" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_uxp8t")
+emitting = false
+amount = 50
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.91
+randomness = 1.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 200.0
+initial_velocity_max = 200.0
+angular_velocity_min = 121.0
+angular_velocity_max = 387.22
+damping_min = 50.42
+damping_max = 77.311
+scale_amount_min = 2.0
+scale_amount_max = 21.81
+color_ramp = SubResource("Gradient_xnnwk")
+
+[node name="BlastLight" type="PointLight2D" parent="."]
+position = Vector2(-1.9073486e-06, -3.8146973e-06)
+scale = Vector2(2.6640623, 2.6640623)
+color = Color(1, 0.47058824, 0, 1)
+texture = SubResource("GradientTexture2D_xnnwk")
+
+[connection signal="body_entered" from="ExplosionArea" to="." method="_on_explosion_area_body_entered"]
+[connection signal="timeout" from="BlastTimer" to="." method="_on_blast_timer_timeout"]

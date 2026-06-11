@@ -11,19 +11,13 @@ extends CanvasLayer
 
 var player: Player
 
-func _process(_delta: float) -> void:
-	if player != null and !player.is_connected("died", self.on_player_died):
-		player.connect("died", self.on_player_died)
-
 
 func set_player(player: Player):
 	if self.player == player:
 		return
 		
 	self.player = player
-	
 	player.joystick_right = virtual_joystick_2
-	
 	
 	if not player.is_node_ready():
 		await player.ready
@@ -31,11 +25,8 @@ func set_player(player: Player):
 	set_new_health_value(player.health_stat.health)
 	player.connect("player_health_changed", self.set_new_health_value)
 	
-	
 	set_weapon(player.weapon_manager.get_current_weapon())
 	player.weapon_manager.connect("weapon_changed", self.set_weapon)
-	
-
 
 
 func set_weapon(weapon: Weapon):
@@ -53,9 +44,8 @@ func set_new_health_value(new_health: int):
 	tween.tween_property(health_bar, "value", new_health, 0.5)
 	tween.tween_property(style, "bg_color", Color(0.84, 0.16, 0.0, 1.0), 0.2)
 	tween.tween_property(style, "bg_color", Color(0.572, 0.111, 0.0, 1.0), 0.2)
-	
 
-func on_player_died(_time):
+func on_player_died():
 	if health_bar.value > 0:
 		set_new_health_value(0)
 

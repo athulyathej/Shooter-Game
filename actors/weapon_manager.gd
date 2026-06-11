@@ -1,8 +1,6 @@
 extends Node2D
 
-
 signal weapon_changed(new_weapon)
-
 
 @onready var current_weapon: Weapon = $Pistol
 @export var weapon_index :int = 0
@@ -25,7 +23,7 @@ func _process(delta: float) -> void:
 	
 	
 	if Input.is_action_pressed("shoot"):
-		current_weapon.rpc("shoot")
+		current_weapon.rpc("shoot", HighLevelNetworkHandler.My_local_name)
 	
 	if current_weapon.current_ammo == 0 and !current_weapon.reloading:
 		await current_weapon.animation_player.animation_finished

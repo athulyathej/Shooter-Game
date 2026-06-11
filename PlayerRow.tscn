@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://cxmwbmod8joyt"]
+
+[ext_resource type="Script" uid="uid://brbo3mpk3t4e1" path="res://player_row.gd" id="1_wr781"]
+
+[node name="PlayerRow" type="HBoxContainer"]
+script = ExtResource("1_wr781")
+
+[node name="NameLabel" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 4.0
+
+[node name="KillLabel" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DeathLabel" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScoreLabel" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3

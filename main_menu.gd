@@ -6,12 +6,14 @@ extends Node2D
 
 
 func _ready() -> void:
-	
 	hosting_ui.show()
 
 	HighLevelNetworkHandler.connect("player_joined", self.update_lobby)
 
 
 func update_lobby(players):
-	print("updated")
-	network_ui.label.text = str(players)
+	var lobby: Array
+	for id in players.keys():
+		lobby.append(players[id])
+	
+	network_ui.label.text = str(lobby)

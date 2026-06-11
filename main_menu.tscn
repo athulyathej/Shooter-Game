@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://besvythhdvtcv"]
+[gd_scene load_steps=4 format=3 uid="uid://besvythhdvtcv"]
 
 [ext_resource type="PackedScene" uid="uid://djro6e1o8ru3y" path="res://Network/network_ui.tscn" id="1_06t4h"]
 [ext_resource type="Script" uid="uid://vxmp71rcmqa5" path="res://main_menu.gd" id="1_7vrkn"]
+[ext_resource type="AudioStream" uid="uid://bjgs4dss8quhl" path="res://Sounds/hitslab-retro-arcade-game-music-396890.mp3" id="3_fu7sn"]
 
 [node name="MainMenu" type="Node2D"]
 script = ExtResource("1_7vrkn")
@@ -9,3 +10,8 @@ script = ExtResource("1_7vrkn")
 [node name="Menu" type="CanvasLayer" parent="."]
 
 [node name="Network UI" parent="Menu" instance=ExtResource("1_06t4h")]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_fu7sn")
+autoplay = true
+bus = &"Music"

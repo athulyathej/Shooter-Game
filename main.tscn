@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://cjeqmkp2j4c8g"]
+[gd_scene load_steps=22 format=3 uid="uid://cjeqmkp2j4c8g"]
 
 [ext_resource type="Script" uid="uid://bh8omxonskg0n" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="Script" uid="uid://n7ah77wwaimq" path="res://weapons/bullet_manager.gd" id="4_lquwl"]
@@ -9,6 +9,9 @@
 [ext_resource type="Script" uid="uid://2cfa0wxmaaow" path="res://ingame_ui.gd" id="9_efxa6"]
 [ext_resource type="PackedScene" uid="uid://b0boexfo4c631" path="res://UI/gui.tscn" id="9_kek77"]
 [ext_resource type="FontFile" uid="uid://cs6ejnk3si66" path="res://kenney_top-down-shooter/RobotoMono-Regular.ttf" id="10_4c57u"]
+[ext_resource type="AudioStream" uid="uid://cu2q4ebpphqra" path="res://Sounds/leberch-background-suspense-255436.mp3" id="11_efxa6"]
+[ext_resource type="Texture2D" uid="uid://b3emh20tkq3m0" path="res://kenney_top-down-shooter/pause-button (2).svg" id="11_ycdy4"]
+[ext_resource type="Theme" uid="uid://j04xy1x3wxml" path="res://themes/button.tres" id="12_w48qg"]
 [ext_resource type="PackedScene" uid="uid://fu1amsumtj2d" path="res://actors/player.tscn" id="13_ycdy4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kek77"]
@@ -957,6 +960,9 @@ terrain_set_0/terrain_2/name = "Walls"
 terrain_set_0/terrain_2/color = Color(0.46875, 0.5, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_kek77")
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_efxa6"]
+blend_mode = 1
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c57u"]
 bg_color = Color(0, 0, 0, 0.33333334)
 border_width_left = 5
@@ -969,11 +975,25 @@ corner_radius_top_right = 50
 corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vivmo"]
+bg_color = Color(0.6, 0.6, 0.6, 0.30980393)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_kek77"]
 radius = 113.265175
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4c57u"]
 radius = 111.16204
+
+[sub_resource type="Environment" id="Environment_ycdy4"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 1.7
+glow_strength = 1.33
+glow_blend_mode = 0
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_1bvp3")
@@ -994,6 +1014,15 @@ position = Vector2(346, 245)
 position_smoothing_enabled = true
 rotation_smoothing_enabled = true
 
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Camera2D"]
+material = SubResource("CanvasItemMaterial_efxa6")
+amount = 50
+emission_shape = 3
+emission_rect_extents = Vector2(300, 200)
+gravity = Vector2(0, 100)
+initial_velocity_min = 20.0
+initial_velocity_max = 80.0
+
 [node name="BulletManager" type="Node2D" parent="."]
 position = Vector2(-35, -26)
 script = ExtResource("4_lquwl")
@@ -1002,26 +1031,26 @@ script = ExtResource("4_lquwl")
 
 [node name="Mobile UI" type="Control" parent="GUI"]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Virtual Joystick" parent="GUI/Mobile UI" instance=ExtResource("7_272bh")]
 layout_mode = 1
-offset_left = 41.0
-offset_top = 308.0
-offset_right = 341.0
-offset_bottom = 608.0
+offset_top = -300.0
+offset_bottom = 0.0
 
 [node name="Virtual Joystick2" parent="GUI/Mobile UI" instance=ExtResource("7_272bh")]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = 762.0
-offset_top = 308.0
-offset_right = 1062.0
-offset_bottom = 608.0
+offset_left = -300.0
+offset_top = -300.0
+offset_right = 0.0
+offset_bottom = 0.0
 grow_horizontal = 0
 size_flags_horizontal = 8
 clampzone_size = 100.0
@@ -1035,10 +1064,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = 975.0
-offset_top = 269.0
-offset_right = 1049.0
-offset_bottom = 343.0
+offset_left = -130.0
+offset_top = -55.0
+offset_right = -56.0
+offset_bottom = 19.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4c57u")
@@ -1056,10 +1085,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = 964.0
-offset_top = 110.0
-offset_right = 1038.0
-offset_bottom = 184.0
+offset_left = -135.0
+offset_top = -170.0
+offset_right = -61.0
+offset_bottom = -96.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4c57u")
@@ -1072,31 +1101,40 @@ action = "reload"
 
 [node name="Ingame UI" type="Control" parent="GUI"]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("9_efxa6")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="GUI/Ingame UI"]
-layout_mode = 0
-offset_right = 99.0
-offset_bottom = 48.0
-
-[node name="Exit world" type="Button" parent="GUI/Ingame UI/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 3
-text = "QUIT
-"
-
-[node name="RespawnTimer_label" type="Label" parent="GUI/Ingame UI"]
+[node name="MarginContainer" type="MarginContainer" parent="GUI/Ingame UI"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 542.0
-offset_top = 479.0
-offset_right = 571.66583
-offset_bottom = 487.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/Ingame UI/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="RespawnTimer_label" type="Label" parent="GUI/Ingame UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.0
+offset_top = -43.0
+offset_right = 19.0
+offset_bottom = 43.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/outline_size = 5
@@ -1106,10 +1144,83 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
-color = Color(0.9705389, 0.61600065, 0.5157682, 1)
-energy = 2.0
-blend_mode = 1
+[node name="Panel" type="Panel" parent="GUI/Ingame UI"]
+layout_mode = 1
+offset_left = 27.999998
+offset_top = 26.0
+offset_right = 90.5848
+offset_bottom = 87.54151
+scale = Vector2(1.1823956, 1.1049452)
+size_flags_horizontal = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_4c57u")
+
+[node name="Pause" type="TouchScreenButton" parent="GUI/Ingame UI/Panel"]
+position = Vector2(16, 14)
+scale = Vector2(0.057949215, 0.06987544)
+texture_normal = ExtResource("11_ycdy4")
+action = "pause"
+
+[node name="PausePanel" type="Panel" parent="GUI/Ingame UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -293.5
+offset_top = -218.25
+offset_right = 293.5
+offset_bottom = 218.25
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vivmo")
+
+[node name="Label" type="Label" parent="GUI/Ingame UI/PausePanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 61.25
+grow_horizontal = 2
+theme = ExtResource("12_w48qg")
+text = "SCORE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Exit world" type="Button" parent="GUI/Ingame UI/PausePanel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -34.75
+offset_top = -57.25
+offset_right = 34.75
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 0
+text = "QUIT
+"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="GUI/Ingame UI/PausePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -255.0
+offset_top = -146.0
+offset_right = 264.0
+offset_bottom = 148.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerList" type="VBoxContainer" parent="GUI/Ingame UI/PausePanel/ScrollContainer"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("uid://fu1amsumtj2d")
@@ -1136,13 +1247,26 @@ position = Vector2(24, 290)
 shape = SubResource("CircleShape2D_4c57u")
 
 [node name="Marker2D" type="Marker2D" parent="."]
-position = Vector2(770, 269)
+position = Vector2(619, 649)
 
 [node name="Players" type="Node2D" parent="."]
 
 [node name="RespawnTimer" type="Timer" parent="."]
 one_shot = true
 
-[connection signal="pressed" from="GUI/Ingame UI/VBoxContainer/Exit world" to="GUI/Ingame UI" method="_on_exit_world_pressed"]
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+visible = false
+color = Color(0, 0, 0, 1)
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="."]
+visible = false
+stream = ExtResource("11_efxa6")
+autoplay = true
+bus = &"Music"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ycdy4")
+
+[connection signal="pressed" from="GUI/Ingame UI/PausePanel/Exit world" to="GUI/Ingame UI" method="_on_exit_world_pressed"]
 [connection signal="body_entered" from="Spawn_points/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="timeout" from="RespawnTimer" to="." method="_on_respawn_timer_timeout"]

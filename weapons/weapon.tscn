@@ -302,6 +302,7 @@ max_distance = 1000.0
 attenuation = 0.5176324
 max_polyphony = 5
 panning_strength = 0.9
+bus = &"SFX"
 
 [node name="SwitchWeaponSFX" type="AudioStreamPlayer2D" parent="."]
 stream = SubResource("AudioStreamRandomizer_u3m4l")
@@ -309,9 +310,11 @@ volume_db = -5.0
 max_distance = 500.0
 attenuation = 2.0
 panning_strength = 0.9
+bus = &"SFX"
 
 [node name="ReloadSFX" type="AudioStreamPlayer2D" parent="."]
 stream = SubResource("AudioStreamRandomizer_rchr3")
 max_distance = 400.0
 attenuation = 2.1435468
 panning_strength = 0.88
+bus = &"SFX"

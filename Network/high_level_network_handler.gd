@@ -8,10 +8,15 @@ const PORT: int = 42068
 const MAX_PLAYERS: int = 4
 
 var peer: ENetMultiplayerPeer
-var connected_players: Array = []
+var connected_players = {}
+
+var My_local_name = "Player"
+var points: Dictionary = {}
 
 
-func start_server() -> bool:
+func start_server(host_name) -> bool:
+	My_local_name = host_name
+	
 	peer = ENetMultiplayerPeer.new()
 	
 	peer.set_bind_ip("*")
@@ -24,24 +29,26 @@ func start_server() -> bool:
 	
 	multiplayer.multiplayer_peer = peer
 	
-	connected_players.append(1)
+	connected_players[1] = My_local_name
+	
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.server_disconnected.connect(_on_server_disconnected)
+	
+	
 	return true
 
 
-func start_client(found_ip: String) -> void:
+func start_client(found_ip: String, client_name: String) -> void:
+	My_local_name = client_name
+	
 	peer = ENetMultiplayerPeer.new()
 	peer.create_client(found_ip, PORT)
 	multiplayer.multiplayer_peer = peer
 
 
 func _on_peer_connected(id: int):
-	connected_players.append(id)
-	print("Player joined lobby! Roster: ", connected_players)
-	
-	rpc("update_player_lobby", connected_players)
+	print("Peer ", id, "connected!")
 
 
 func _on_peer_disconnected(id: int):
@@ -56,18 +63,38 @@ func _on_peer_disconnected(id: int):
 			
 			if character_to_delete:
 				character_to_delete.queue_free()
-			
-	
+
+
+func _ready() -> void:
+	multiplayer.connected_to_server.connect(_on_connected_to_server)
+
+
+func _on_connected_to_server():
+	rpc_id(1, "registered_player", My_local_name)
+
 
 @rpc("any_peer", "call_local", "reliable")
-func load_game_world(official_roaster: Array):
+func registered_player(new_name):
+	if multiplayer.is_server():
+		var sender_id = multiplayer.get_remote_sender_id()
+		connected_players[sender_id] = new_name
+		rpc("update_player_lobby", connected_players)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func load_game_world(official_roaster: Dictionary):
 	connected_players = official_roaster
+	for id in connected_players.keys():
+		points[connected_players[id]] = [0,0,0]
+	print("load")
 	get_tree().change_scene_to_file("res://main.tscn")
 	#game_started.emit()
 
 
 @rpc("authority", "call_local", "reliable")
 func update_player_lobby(players):
+	connected_players = players
+	
 	emit_signal("player_joined", players)
 
 
@@ -90,3 +117,7 @@ func force_client_disconnect():
 
 func _change_to_main_menu():
 	get_tree().change_scene_to_file("res://main_menu.tscn")
+
+@rpc("authority", "call_remote", "reliable")
+func sync_scoreboard(server_dict):
+	points = server_dict
