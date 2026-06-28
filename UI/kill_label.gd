@@ -1,0 +1,10 @@
+extends Label
+
+
+func _ready() -> void:
+	modulate.a = 1.0
+	var tween = create_tween()
+	tween.tween_interval(2.0)
+	tween.tween_property(self, "modulate:a", 0.0, 1.5)
+	tween.finished.connect(queue_free)
+	

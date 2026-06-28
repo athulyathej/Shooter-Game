@@ -1,15 +1,11 @@
 extends CharacterBody2D
 class_name Player
 
-
 signal player_health_changed(new_health)
-
-
 
 @export var speed = 200
 @export var joystick_right : VirtualJoystick
 @export var sync_position: Vector2 = Vector2.ZERO
-
 
 @onready var team: Node2D = $Team
 @onready var health_stat: Node2D = $Health
@@ -20,11 +16,8 @@ signal player_health_changed(new_health)
 @onready var weapon_manager: Node2D = $Sprite2D/WeaponManager
 @onready var enemy_health_bar: ProgressBar = $EnemyHealthBar
 
-
 const TIME_BETWEEN_STEPS = 0.4
-
 var step_cooldown = 0.0
-
 
 
 func _enter_tree() -> void:
@@ -49,10 +42,9 @@ func _ready() -> void:
 	else:
 		name_label.text = "Player"
 	
+	connect("player_health_changed", self.set_new_health_value.rpc)
+	
 	if is_multiplayer_authority():
-		
-		connect("player_health_changed", self.set_new_health_value.rpc)
-		
 		var main_camera = get_tree().current_scene.get_node("Camera2D")
 		
 		if main_camera != null:
@@ -74,8 +66,7 @@ func _ready() -> void:
 			var spawn_points = get_tree().current_scene.get_node("Spawn_points").get_children()
 			
 			global_position = spawn_points[my_index % spawn_points.size()].global_position
-			#name_label.text = HighLevelNetworkHandler.My_local_name
-		
+			
 		if flashlight != null:
 			flashlight.show()
 		
@@ -93,10 +84,7 @@ func get_input():
 	var input_dir = Input.get_vector("ui_left","ui_right","ui_up","ui_down")
 	velocity = input_dir * speed
 	
-	
-	
 	if not is_multiplayer_authority(): return
-	
 	
 	if joystick_right and joystick_right.is_pressed:
 		sprite_2d.global_rotation = joystick_right.output.angle()
@@ -104,17 +92,18 @@ func get_input():
 
 func _physics_process(delta: float) -> void:
 	if is_multiplayer_authority():
-	
 		get_input()
 		move_and_slide()
-		
 		sync_position = global_position
 	else:
-		var old_position = global_position
-		
-		global_position = global_position.lerp(sync_position, 20 * delta)
-		
-		velocity = (global_position - old_position) / delta
+		if global_position.distance_to(sync_position) > 100:
+			global_position = sync_position
+		else:
+			var old_position = global_position
+			global_position = global_position.lerp(sync_position, 20 * delta)
+			velocity = (global_position - old_position) / delta
+			if global_position == sync_position:
+				show()
 	
 	if velocity.length() > 10:
 		step_cooldown -= delta

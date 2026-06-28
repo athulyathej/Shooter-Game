@@ -24,6 +24,7 @@ colors = PackedColorArray(0.40017626, 0.034198016, 2.4065375e-07, 1, 0.60299593,
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6j2x7"]
 blend_mode = 1
+light_mode = 1
 
 [sub_resource type="Gradient" id="Gradient_wp4et"]
 colors = PackedColorArray(0.23527122, 0.13158444, 0, 1, 0.4, 0.27058825, 0, 0.83137256)
@@ -110,6 +111,7 @@ bus = &"SFX"
 
 [node name="ObstacleHitSFX" type="AudioStreamPlayer2D" parent="."]
 stream = SubResource("AudioStreamRandomizer_w4brd")
+panning_strength = 0.9
 bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

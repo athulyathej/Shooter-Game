@@ -31,6 +31,6 @@ func launch(name):
 		var grenade_instance = current_grenade.instantiate()
 		var target_position = launch_direction.global_position
 		var direction = (target_position - global_position).normalized()
-		print(direction)
+		$LaunchSFX.play()
 		GlobalSignals.emit_signal("grenade_launched", grenade_instance, name, launcher_position.global_position, direction)
 		grenades.remove_at(0)

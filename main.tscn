@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://cjeqmkp2j4c8g"]
+[gd_scene load_steps=23 format=3 uid="uid://cjeqmkp2j4c8g"]
 
 [ext_resource type="Script" uid="uid://bh8omxonskg0n" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="Script" uid="uid://n7ah77wwaimq" path="res://weapons/bullet_manager.gd" id="4_lquwl"]
@@ -8,11 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://qdj40bg0r67a" path="res://kenney_top-down-shooter/shotgun-rounds.svg" id="9_4c57u"]
 [ext_resource type="Script" uid="uid://2cfa0wxmaaow" path="res://ingame_ui.gd" id="9_efxa6"]
 [ext_resource type="PackedScene" uid="uid://b0boexfo4c631" path="res://UI/gui.tscn" id="9_kek77"]
+[ext_resource type="Texture2D" uid="uid://carhp68jqinas" path="res://kenney_top-down-shooter/grenade (1).svg" id="9_w48qg"]
 [ext_resource type="FontFile" uid="uid://cs6ejnk3si66" path="res://kenney_top-down-shooter/RobotoMono-Regular.ttf" id="10_4c57u"]
 [ext_resource type="AudioStream" uid="uid://cu2q4ebpphqra" path="res://Sounds/leberch-background-suspense-255436.mp3" id="11_efxa6"]
 [ext_resource type="Texture2D" uid="uid://b3emh20tkq3m0" path="res://kenney_top-down-shooter/pause-button (2).svg" id="11_ycdy4"]
 [ext_resource type="Theme" uid="uid://j04xy1x3wxml" path="res://themes/button.tres" id="12_w48qg"]
 [ext_resource type="PackedScene" uid="uid://fu1amsumtj2d" path="res://actors/player.tscn" id="13_ycdy4"]
+[ext_resource type="FontFile" uid="uid://cfllva3lb2vka" path="res://UI/Roboto_mono_36.tres" id="14_vivmo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kek77"]
 texture = ExtResource("8_5vw27")
@@ -988,13 +990,6 @@ radius = 113.265175
 [sub_resource type="CircleShape2D" id="CircleShape2D_4c57u"]
 radius = 111.16204
 
-[sub_resource type="Environment" id="Environment_ycdy4"]
-background_mode = 3
-glow_enabled = true
-glow_intensity = 1.7
-glow_strength = 1.33
-glow_blend_mode = 0
-
 [node name="Main" type="Node2D"]
 script = ExtResource("1_1bvp3")
 player_scene = ExtResource("13_ycdy4")
@@ -1099,7 +1094,29 @@ scale = Vector2(0.09374997, 0.09960937)
 texture_normal = ExtResource("9_4c57u")
 action = "reload"
 
+[node name="Panel3" type="Panel" parent="GUI/Mobile UI"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -238.0
+offset_top = -29.0
+offset_right = -164.0
+offset_bottom = 45.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4c57u")
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="GUI/Mobile UI/Panel3"]
+position = Vector2(12, 11)
+scale = Vector2(0.09374997, 0.09960937)
+texture_normal = ExtResource("9_w48qg")
+action = "Grenade"
+
 [node name="Ingame UI" type="Control" parent="GUI"]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -1107,22 +1124,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("9_efxa6")
-
-[node name="MarginContainer" type="MarginContainer" parent="GUI/Ingame UI"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 25
-theme_override_constants/margin_top = 25
-theme_override_constants/margin_right = 25
-theme_override_constants/margin_bottom = 25
-
-[node name="VBoxContainer" type="VBoxContainer" parent="GUI/Ingame UI/MarginContainer"]
-layout_mode = 2
-size_flags_horizontal = 8
 
 [node name="RespawnTimer_label" type="Label" parent="GUI/Ingame UI"]
 layout_mode = 1
@@ -1143,6 +1144,17 @@ theme_override_font_sizes/font_size = 64
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="NotificationContainer" type="VBoxContainer" parent="GUI/Ingame UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -321.0
+offset_top = 74.0
+offset_right = 321.0
+offset_bottom = 189.0
+grow_horizontal = 2
 
 [node name="Panel" type="Panel" parent="GUI/Ingame UI"]
 layout_mode = 1
@@ -1175,7 +1187,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_vivmo")
 
-[node name="Label" type="Label" parent="GUI/Ingame UI/PausePanel"]
+[node name="ScoreLabel" type="Label" parent="GUI/Ingame UI/PausePanel"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -1185,23 +1197,6 @@ theme = ExtResource("12_w48qg")
 text = "SCORE"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="Exit world" type="Button" parent="GUI/Ingame UI/PausePanel"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -34.75
-offset_top = -57.25
-offset_right = 34.75
-offset_bottom = -21.0
-grow_horizontal = 2
-grow_vertical = 0
-size_flags_horizontal = 0
-text = "QUIT
-"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="GUI/Ingame UI/PausePanel"]
 layout_mode = 1
@@ -1222,6 +1217,49 @@ custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="HBoxContainer" type="HBoxContainer" parent="GUI/Ingame UI/PausePanel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -129.5
+offset_top = -54.25
+offset_right = 129.5
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 11
+alignment = 1
+
+[node name="Exit world" type="Button" parent="GUI/Ingame UI/PausePanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("14_vivmo")
+text = "QUIT GAME
+"
+
+[node name="ReturnLobbyButton" type="Button" parent="GUI/Ingame UI/PausePanel/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("14_vivmo")
+text = "Return to Lobby"
+
+[node name="MatchTimeLabel" type="Label" parent="GUI/Ingame UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -63.0
+offset_top = 19.0
+offset_right = 65.5
+offset_bottom = 63.0
+grow_horizontal = 2
+theme = ExtResource("12_w48qg")
+text = "10:34"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("uid://fu1amsumtj2d")
 spawn_path = NodePath("../Players")
@@ -1229,21 +1267,27 @@ spawn_path = NodePath("../Players")
 [node name="Spawn_points" type="Node2D" parent="."]
 
 [node name="Area2D" type="Area2D" parent="Spawn_points"]
-position = Vector2(-350, 127)
+position = Vector2(-350, 102)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn_points/Area2D"]
 shape = SubResource("CircleShape2D_kek77")
 
 [node name="Area2D2" type="Area2D" parent="Spawn_points"]
-position = Vector2(-341, 437)
+position = Vector2(-367, 449)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn_points/Area2D2"]
 shape = SubResource("CircleShape2D_4c57u")
 
 [node name="Area2D3" type="Area2D" parent="Spawn_points"]
-position = Vector2(24, 290)
+position = Vector2(525, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn_points/Area2D3"]
+shape = SubResource("CircleShape2D_4c57u")
+
+[node name="Area2D4" type="Area2D" parent="Spawn_points"]
+position = Vector2(1299, 634)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn_points/Area2D4"]
 shape = SubResource("CircleShape2D_4c57u")
 
 [node name="Marker2D" type="Marker2D" parent="."]
@@ -1255,7 +1299,6 @@ position = Vector2(619, 649)
 one_shot = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="."]
@@ -1264,9 +1307,13 @@ stream = ExtResource("11_efxa6")
 autoplay = true
 bus = &"Music"
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_ycdy4")
+[node name="MatchTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
 
-[connection signal="pressed" from="GUI/Ingame UI/PausePanel/Exit world" to="GUI/Ingame UI" method="_on_exit_world_pressed"]
+[connection signal="pressed" from="GUI/Ingame UI/PausePanel/HBoxContainer/Exit world" to="GUI/Ingame UI" method="_on_exit_world_pressed"]
+[connection signal="pressed" from="GUI/Ingame UI/PausePanel/HBoxContainer/ReturnLobbyButton" to="GUI/Ingame UI" method="_on_return_lobby_button_pressed"]
 [connection signal="body_entered" from="Spawn_points/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="timeout" from="RespawnTimer" to="." method="_on_respawn_timer_timeout"]
+[connection signal="timeout" from="MatchTimer" to="GUI/Ingame UI" method="_on_match_timer_timeout"]

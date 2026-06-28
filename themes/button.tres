@@ -1,6 +1,7 @@
-[gd_resource type="Theme" load_steps=8 format=3 uid="uid://j04xy1x3wxml"]
+[gd_resource type="Theme" load_steps=9 format=3 uid="uid://j04xy1x3wxml"]
 
 [ext_resource type="FontFile" uid="uid://dibim8eyljjgi" path="res://Fonts/Exo_2/Exo2-VariableFont_wght.ttf" id="1_dpjbf"]
+[ext_resource type="FontFile" uid="uid://cfllva3lb2vka" path="res://UI/Roboto_mono_36.tres" id="2_s8pfl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y34u7"]
 bg_color = Color(0.3137255, 0.38039216, 1, 1)
@@ -53,4 +54,5 @@ Label/font_sizes/font_size = 36
 Label/fonts/font = ExtResource("1_dpjbf")
 LineEdit/fonts/font = ExtResource("1_dpjbf")
 LineEdit/styles/normal = SubResource("StyleBoxFlat_dpjbf")
+OptionButton/fonts/font = ExtResource("2_s8pfl")
 Panel/styles/panel = SubResource("StyleBoxTexture_nrk3r")

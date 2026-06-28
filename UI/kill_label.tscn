@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6wfr8htflbu3"]
+
+[ext_resource type="Theme" uid="uid://j04xy1x3wxml" path="res://themes/button.tres" id="1_uvcnr"]
+[ext_resource type="Script" uid="uid://4bk4c781ovuu" path="res://UI/kill_label.gd" id="2_ucdsk"]
+
+[node name="KillLabel" type="Label"]
+offset_left = 257.5
+offset_top = 68.0
+offset_right = 894.5
+offset_bottom = 112.0
+size_flags_vertical = 1
+theme = ExtResource("1_uvcnr")
+theme_override_font_sizes/font_size = 29
+text = "You were killed by Athul"
+horizontal_alignment = 1
+script = ExtResource("2_ucdsk")

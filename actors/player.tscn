@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://fu1amsumtj2d"]
+[gd_scene load_steps=23 format=3 uid="uid://fu1amsumtj2d"]
 
 [ext_resource type="Script" uid="uid://d3o5e4aj6r775" path="res://actors/player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://cilxyoqqxraoo" path="res://kenney_top-down-shooter/Spritesheet/spritesheet_characters.png" id="2_i3pqv"]
@@ -10,12 +10,20 @@
 [ext_resource type="PackedScene" uid="uid://c571pn0edquq" path="res://weapons/grenade.tscn" id="7_5nkr1"]
 [ext_resource type="PackedScene" uid="uid://noqd70fc4iju" path="res://weapons/sumachine_gun.tscn" id="7_33vod"]
 [ext_resource type="AudioStream" uid="uid://181eyiabdxfl" path="res://Sounds/data_pion-st1-footstep-sfx-323053.mp3" id="8_e7yfm"]
+[ext_resource type="AudioStream" uid="uid://drx22f26gp4a0" path="res://Sounds/dheerajakam4jor-swoosh-sound-effect-for-fight-scenes-or-transitions-2-149890.mp3" id="8_opp7g"]
+[ext_resource type="AudioStream" uid="uid://bblrl63nhufbq" path="res://Sounds/universfield-swoosh-018-383967.mp3" id="9_jglmw"]
 [ext_resource type="AudioStream" uid="uid://bgxncgtyvqnti" path="res://Sounds/data_pion-st2-footstep-sfx-323055.mp3" id="9_ua707"]
 [ext_resource type="Texture2D" uid="uid://bcnwda230hmoh" path="res://kenney_top-down-shooter/bitmap.svg" id="10_ua707"]
 [ext_resource type="Theme" uid="uid://j04xy1x3wxml" path="res://themes/button.tres" id="11_rkwqa"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e7yfm"]
 light_mode = 1
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bncfn"]
+random_pitch = 1.2
+streams_count = 2
+stream_0/stream = ExtResource("8_opp7g")
+stream_1/stream = ExtResource("9_jglmw")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(22, 37)
@@ -73,6 +81,12 @@ position = Vector2(23, 0)
 
 [node name="Launcher_position" type="Marker2D" parent="Sprite2D/GrenadeLauncher"]
 position = Vector2(23, 0)
+
+[node name="LaunchSFX" type="AudioStreamPlayer2D" parent="Sprite2D/GrenadeLauncher"]
+stream = SubResource("AudioStreamRandomizer_bncfn")
+max_distance = 500.0
+attenuation = 2.07053
+max_polyphony = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["player"]]
 z_index = 1

@@ -1,17 +1,20 @@
 extends Node
 
 signal player_joined(players)
-#signal game_started
-
 
 const PORT: int = 42068
-const MAX_PLAYERS: int = 4
+const MAX_PLAYERS: int = 15
 
 var peer: ENetMultiplayerPeer
 var connected_players = {}
 
 var My_local_name = "Player"
 var points: Dictionary = {}
+var match_time: int = 5
+var active_player_limit: int = 4
+var match_started: bool = false
+var previous_lobby = {}
+var new_joined = {}
 
 
 func start_server(host_name) -> bool:
@@ -27,27 +30,32 @@ func start_server(host_name) -> bool:
 		print("Failed to start server: ", error)
 		return false
 	
+	call_deferred("_change_to_lobby")
 	multiplayer.multiplayer_peer = peer
-	
-	connected_players[1] = My_local_name
-	
+	connected_players[1] = My_local_name	
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.server_disconnected.connect(_on_server_disconnected)
-	
 	
 	return true
 
 
 func start_client(found_ip: String, client_name: String) -> void:
 	My_local_name = client_name
-	
 	peer = ENetMultiplayerPeer.new()
 	peer.create_client(found_ip, PORT)
 	multiplayer.multiplayer_peer = peer
+	
+	call_deferred("_change_to_lobby")
 
 
 func _on_peer_connected(id: int):
+	if connected_players.size() >= active_player_limit:
+		print("Lobby is full! Kicking player: ", id)
+		
+		multiplayer.disconnect_peer(id)
+		return
+	
 	print("Peer ", id, "connected!")
 
 
@@ -56,17 +64,18 @@ func _on_peer_disconnected(id: int):
 		connected_players.erase(id)
 		rpc("update_player_lobby", connected_players)
 		print("disconnected peer ", id)
-		
-		var current_scene = get_tree().current_scene.get_node("Players")
-		if current_scene:
-			var character_to_delete = current_scene.find_child(str(id), true, false)
-			
-			if character_to_delete:
-				character_to_delete.queue_free()
+		if get_tree().current_scene != null:
+			var current_scene = get_tree().current_scene.get_node("Players")
+			if current_scene:
+				var character_to_delete = current_scene.find_child(str(id), true, false)
+				
+				if character_to_delete:
+					character_to_delete.queue_free()
 
 
 func _ready() -> void:
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
+	
 
 
 func _on_connected_to_server():
@@ -78,6 +87,7 @@ func registered_player(new_name):
 	if multiplayer.is_server():
 		var sender_id = multiplayer.get_remote_sender_id()
 		connected_players[sender_id] = new_name
+		new_joined[sender_id] = new_name
 		rpc("update_player_lobby", connected_players)
 
 
@@ -86,37 +96,38 @@ func load_game_world(official_roaster: Dictionary):
 	connected_players = official_roaster
 	for id in connected_players.keys():
 		points[connected_players[id]] = [0,0,0]
-	print("load")
+	
 	get_tree().change_scene_to_file("res://main.tscn")
-	#game_started.emit()
 
+@rpc("any_peer", "call_local", "reliable")
+func match_status() -> bool:
+	return false
 
 @rpc("authority", "call_local", "reliable")
 func update_player_lobby(players):
 	connected_players = players
-	
 	emit_signal("player_joined", players)
-
 
 func _on_server_disconnected():
 	multiplayer.multiplayer_peer = null
-	
 	connected_players.clear()
-
 
 @rpc("authority","call_remote","reliable")
 func force_client_disconnect():
-	if multiplayer.multiplayer_peer != null:
-		multiplayer.multiplayer_peer.close()
-		multiplayer.multiplayer_peer = null
-	
-	connected_players.clear()
-	
-	call_deferred("_change_to_main_menu")
+		if multiplayer.multiplayer_peer != null:
+			multiplayer.multiplayer_peer.close()
+			multiplayer.multiplayer_peer = null
+		
+		previous_lobby = {}
+		connected_players.clear()
+		call_deferred("_change_to_main_menu")
 
 
 func _change_to_main_menu():
 	get_tree().change_scene_to_file("res://main_menu.tscn")
+
+func _change_to_lobby():
+	get_tree().change_scene_to_file("res://lobby.tscn")
 
 @rpc("authority", "call_remote", "reliable")
 func sync_scoreboard(server_dict):

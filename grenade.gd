@@ -16,7 +16,6 @@ var my_player: String = ""
 func _ready() -> void:
 	blast_light.hide()
 	blast_timer.start()
-	print(dir)
 	apply_central_impulse(dir * speed)
 
 
@@ -27,8 +26,8 @@ func set_direction(direction: Vector2):
 
 func _on_blast_timer_timeout() -> void:
 	blast_particles.emitting = true
+	$ExplosionSFX.play()
 	for body in explosion_area.get_overlapping_bodies():
-		print(body)
 		if body.has_method("handle_hit"):
 			body.handle_hit(my_player)
 		
@@ -37,4 +36,6 @@ func _on_blast_timer_timeout() -> void:
 	sprite_2d.hide()
 	collision_shape_2d.set_deferred("disabled", true)
 	await get_tree().create_timer(0.5).timeout
+	blast_light.hide()
+	await $ExplosionSFX.finished
 	queue_free()

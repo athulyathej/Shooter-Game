@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://c571pn0edquq"]
+[gd_scene load_steps=12 format=3 uid="uid://c571pn0edquq"]
 
 [ext_resource type="Script" uid="uid://cyju54rb71deg" path="res://grenade.gd" id="1_uxp8t"]
 [ext_resource type="Texture2D" uid="uid://brmnym4n6uf05" path="res://kenney_top-down-shooter/grenade.svg" id="2_xnnwk"]
+[ext_resource type="AudioStream" uid="uid://c1h4ro87vsr6q" path="res://Sounds/daviddumaisaudio-grenade-explosion-14-190266.mp3" id="3_xnnwk"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nq443"]
 bounce = 0.5
@@ -27,6 +28,11 @@ colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 gradient = SubResource("Gradient_uxp8t")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_nq443"]
+random_pitch = 1.2
+streams_count = 1
+stream_0/stream = ExtResource("3_xnnwk")
 
 [node name="Grenade" type="RigidBody2D"]
 physics_material_override = SubResource("PhysicsMaterial_nq443")
@@ -76,6 +82,11 @@ position = Vector2(-1.9073486e-06, -3.8146973e-06)
 scale = Vector2(2.6640623, 2.6640623)
 color = Color(1, 0.47058824, 0, 1)
 texture = SubResource("GradientTexture2D_xnnwk")
+
+[node name="ExplosionSFX" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_nq443")
+max_distance = 1500.0
+attenuation = 0.5
 
 [connection signal="body_entered" from="ExplosionArea" to="." method="_on_explosion_area_body_entered"]
 [connection signal="timeout" from="BlastTimer" to="." method="_on_blast_timer_timeout"]
