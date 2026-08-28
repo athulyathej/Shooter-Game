@@ -1,23 +1,66 @@
-[gd_scene load_steps=2 format=3 uid="uid://cxmwbmod8joyt"]
+[gd_scene load_steps=4 format=3 uid="uid://cxmwbmod8joyt"]
 
 [ext_resource type="Script" uid="uid://brbo3mpk3t4e1" path="res://player_row.gd" id="1_wr781"]
+[ext_resource type="FontFile" uid="uid://cfllva3lb2vka" path="res://UI/Roboto_mono_36.tres" id="2_l0xi5"]
 
-[node name="PlayerRow" type="HBoxContainer"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wr781"]
+border_width_bottom = 5
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="Panel" type="Panel"]
+custom_minimum_size = Vector2(0, 30)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_wr781")
 script = ExtResource("1_wr781")
 
-[node name="NameLabel" type="Label" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+
+[node name="PlayerRow" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="MarginContainer/PlayerRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 1
 size_flags_stretch_ratio = 4.0
+theme_override_fonts/font = ExtResource("2_l0xi5")
+theme_override_font_sizes/font_size = 20
+text = "0"
+vertical_alignment = 1
 
-[node name="KillLabel" type="Label" parent="."]
+[node name="KillLabel" type="Label" parent="MarginContainer/PlayerRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_l0xi5")
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
 
-[node name="DeathLabel" type="Label" parent="."]
+[node name="DeathLabel" type="Label" parent="MarginContainer/PlayerRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_l0xi5")
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
 
-[node name="ScoreLabel" type="Label" parent="."]
+[node name="ScoreLabel" type="Label" parent="MarginContainer/PlayerRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_l0xi5")
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1

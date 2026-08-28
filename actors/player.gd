@@ -18,6 +18,7 @@ signal player_health_changed(new_health)
 
 const TIME_BETWEEN_STEPS = 0.4
 var step_cooldown = 0.0
+var myspawn_position: Vector2
 
 
 func _enter_tree() -> void:
@@ -55,17 +56,32 @@ func _ready() -> void:
 		if gui != null:
 			gui.set_player(self)
 			
+		global_position = myspawn_position
+		#var roaster = HighLevelNetworkHandler.connected_players.keys()
 		
-		var roaster = HighLevelNetworkHandler.connected_players.keys()
+		#roaster.sort()
 		
-		roaster.sort()
+		#var my_index = roaster.find(multiplayer.get_unique_id())
 		
-		var my_index = roaster.find(multiplayer.get_unique_id())
-		
-		if my_index != -1:
-			var spawn_points = get_tree().current_scene.get_node("Spawn_points").get_children()
+		#if my_index != -1:
+			#var spawn_points = get_tree().current_scene.get_node("Spawn_points").get_children()
+			#var random_spawn = spawn_points.pick_random()
+			#global_position = spawn_points[my_index % spawn_points.size()].global_position
 			
-			global_position = spawn_points[my_index % spawn_points.size()].global_position
+			#var available_spawns = []
+			#
+			#for area in spawn_points:
+				#if area.has_overlapping_bodies() == false:
+					#available_spawns.append(area)
+			#
+			#print(available_spawns)
+			#if available_spawns.size() > 0:
+				#global_position = available_spawns.pick_random().global_position
+				#print("true")
+			#else:
+				#global_position = random_spawn.global_position
+				#print("false")
+			#print(global_position)
 			
 		if flashlight != null:
 			flashlight.show()
@@ -139,5 +155,6 @@ func set_new_health_value(new_health: int):
 	var style = enemy_health_bar.get_theme_stylebox("fill")
 	
 	tween.tween_property(enemy_health_bar, "value", new_health, 0.5)
-	tween.tween_property(style, "bg_color", Color(0.84, 0.16, 0.0, 1.0), 0.2)
+	tween.tween_property(style, "
+	", Color(0.84, 0.16, 0.0, 1.0), 0.2)
 	tween.tween_property(style, "bg_color", Color(0.572, 0.111, 0.0, 1.0), 0.2)

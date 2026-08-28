@@ -7,7 +7,6 @@ extends Node2D
 
 var broadcaster: PacketPeerUDP
 var broadcaster_timer: Timer
-var match_started: bool = false
 
 func _ready() -> void:
 	HighLevelNetworkHandler.connect("player_joined", self.update_lobby)
@@ -22,12 +21,8 @@ func _ready() -> void:
 		max_player_spin.editable = true
 	else:
 		HighLevelNetworkHandler.rpc_id(1, "registered_player", HighLevelNetworkHandler.My_local_name)
-		match_started = HighLevelNetworkHandler.rpc_id(1, "match_status")
 		match_time_spin.editable = false
 		max_player_spin.editable = false
-
-		#if !match_started:
-			#call_deferred("change_to_main_menu")
 
 
 func update_lobby(players):
@@ -40,7 +35,6 @@ func update_lobby(players):
 func _on_start_button_pressed() -> void:
 	if multiplayer.is_server():
 		broadcaster_timer.stop()
-		print("Previous lobby: ", HighLevelNetworkHandler.previous_lobby, ", Connected Playrs: ", HighLevelNetworkHandler.connected_players)
 		if HighLevelNetworkHandler.previous_lobby != {}:
 			for id in HighLevelNetworkHandler.previous_lobby:
 				if id in HighLevelNetworkHandler.connected_players.keys():

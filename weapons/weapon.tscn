@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c3or842jpmaf" path="res://weapons/weapon.gd" id="1_jfcw2"]
 [ext_resource type="PackedScene" uid="uid://bqtjmmiw7eq4l" path="res://weapons/bullet.tscn" id="2_56jbq"]
-[ext_resource type="Texture2D" uid="uid://6qj6lnfbgwix" path="res://kenney_top-down-shooter/PNG/weapon_silencer.png" id="3_56jbq"]
 [ext_resource type="Texture2D" uid="uid://co1nljoooeoq5" path="res://kenney_top-down-shooter/Tilesheet/towerDefense_tilesheet.png" id="3_aprtd"]
+[ext_resource type="Texture2D" uid="uid://n8uevvpi4q74" path="res://kenney_top-down-shooter/Untitled_design-removebg-preview.png" id="3_rchr3"]
 [ext_resource type="AudioStream" uid="uid://uyuw8tehpb3r" path="res://Sounds/freesound_community-shoot-1-81135.mp3" id="5_aprtd"]
 [ext_resource type="AudioStream" uid="uid://do0slajrse33y" path="res://Sounds/freesound_community-shoot-5-102360.mp3" id="6_fnyra"]
 [ext_resource type="AudioStream" uid="uid://b067glpn4bq7p" path="res://Sounds/freesound_community-1911-reload-6248.mp3" id="7_rchr3"]
@@ -250,7 +250,8 @@ script = ExtResource("1_jfcw2")
 Bullet = ExtResource("2_56jbq")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("3_56jbq")
+scale = Vector2(0.07104411, 0.07104411)
+texture = ExtResource("3_rchr3")
 
 [node name="EndofGun" type="Marker2D" parent="."]
 position = Vector2(15, 0)

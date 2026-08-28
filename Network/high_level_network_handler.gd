@@ -1,12 +1,14 @@
 extends Node
 
 signal player_joined(players)
+signal server_diconnected
 
 const PORT: int = 42068
 const MAX_PLAYERS: int = 15
 
 var peer: ENetMultiplayerPeer
 var connected_players = {}
+var available_spawn_points = []
 
 var My_local_name = "Player"
 var points: Dictionary = {}
@@ -15,6 +17,7 @@ var active_player_limit: int = 4
 var match_started: bool = false
 var previous_lobby = {}
 var new_joined = {}
+var server_disconnect: bool = false
 
 
 func start_server(host_name) -> bool:
@@ -121,6 +124,8 @@ func force_client_disconnect():
 		previous_lobby = {}
 		connected_players.clear()
 		call_deferred("_change_to_main_menu")
+		server_disconnect = true
+		server_diconnected.emit()
 
 
 func _change_to_main_menu():

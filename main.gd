@@ -30,9 +30,13 @@ func _ready() -> void:
 
 	if multiplayer.is_server():
 		
+		HighLevelNetworkHandler.available_spawn_points = get_tree().current_scene.get_node("Spawn_points").get_children()
+		
 		for player_id in HighLevelNetworkHandler.connected_players.keys():
 			var player = player_scene.instantiate()
 			player.name = str(player_id)
+			var spawn_index =  randi() % HighLevelNetworkHandler.available_spawn_points.size()
+			player.myspawn_position = HighLevelNetworkHandler.available_spawn_points.pop_at(spawn_index).global_position
 			
 			$Players.add_child(player)
 			
@@ -40,7 +44,7 @@ func _ready() -> void:
 			HighLevelNetworkHandler.points = points
 	
 	match_time_label.text = str(HighLevelNetworkHandler.match_time)+":00"
-	match_timer.start(3)
+	match_timer.start(HighLevelNetworkHandler.match_time * 60)
 
 func trigger_spawn(player_id: int, killer: String):
 	if not multiplayer.is_server(): return

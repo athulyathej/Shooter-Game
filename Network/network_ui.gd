@@ -29,7 +29,8 @@ func _on_server_pressed() -> void:
 		server.text = "Host IP: " + my_ip
 		
 		HighLevelNetworkHandler.emit_signal("player_joined", HighLevelNetworkHandler.connected_players)
-
+	else:
+		server.text = "SERVER ALREADY HOSTED"
 
 func _on_client_pressed() -> void:
 	start_listening()
@@ -127,6 +128,7 @@ func _on_exit_world_pressed() -> void:
 func _on_play_pressed() -> void:
 	game_start_ui.hide()
 	hosting_ui.show()
+	server.text = "HOST"
 
 
 func _on_enter_game_pressed() -> void:

@@ -57,7 +57,10 @@ func update_scoreboard():
 		
 		var row = player_row_scene.instantiate()
 		player_list.add_child(row)
-		row.update_stats(player_name)
+		if player_name == HighLevelNetworkHandler.My_local_name:
+			row.update_stats(player_name, Color(0.553, 1.0, 0.0, 1.0))
+		else:
+			row.update_stats(player_name, Color(0.469, 0.457, 0.437, 1.0))
 
 func _input(event: InputEvent) -> void:
 	if game_over or not pause_panel.visible:

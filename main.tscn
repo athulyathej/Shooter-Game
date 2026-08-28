@@ -1268,6 +1268,7 @@ spawn_path = NodePath("../Players")
 
 [node name="Area2D" type="Area2D" parent="Spawn_points"]
 position = Vector2(-350, 102)
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn_points/Area2D"]
 shape = SubResource("CircleShape2D_kek77")
@@ -1279,19 +1280,16 @@ position = Vector2(-367, 449)
 shape = SubResource("CircleShape2D_4c57u")
 
 [node name="Area2D3" type="Area2D" parent="Spawn_points"]
-position = Vector2(525, 1)
+position = Vector2(673, -23)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn_points/Area2D3"]
 shape = SubResource("CircleShape2D_4c57u")
 
 [node name="Area2D4" type="Area2D" parent="Spawn_points"]
-position = Vector2(1299, 634)
+position = Vector2(626, 566)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn_points/Area2D4"]
 shape = SubResource("CircleShape2D_4c57u")
-
-[node name="Marker2D" type="Marker2D" parent="."]
-position = Vector2(619, 649)
 
 [node name="Players" type="Node2D" parent="."]
 
