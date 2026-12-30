@@ -21,7 +21,6 @@ func _process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
 	
-	
 	if Input.is_action_just_released("Grenade"):
 		rpc("launch", HighLevelNetworkHandler.My_local_name)
 

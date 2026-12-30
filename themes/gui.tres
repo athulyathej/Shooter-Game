@@ -1,0 +1,13 @@
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://2uf8ibvr4aal"]
+
+[ext_resource type="Texture2D" uid="uid://cd44hlbhl4ow7" path="res://kenney_top-down-shooter/pop_menu_background.png" id="1_0bjuq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_72so7"]
+texture = ExtResource("1_0bjuq")
+expand_margin_left = 30.0
+expand_margin_top = 20.0
+expand_margin_right = 30.0
+expand_margin_bottom = 20.0
+
+[resource]
+Panel/styles/panel = SubResource("StyleBoxTexture_72so7")

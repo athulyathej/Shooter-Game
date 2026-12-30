@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://c0dooyg6qtjcc"]
+
+[ext_resource type="PackedScene" uid="uid://csbxmvo7erk2e" path="res://weapons/weapon_display.tscn" id="1_ups7x"]
+
+[node name="PistolDisplay" instance=ExtResource("1_ups7x")]
+custom_minimum_size = Vector2(0, 60)
+anchors_preset = -1
+anchor_right = 0.117000006
+anchor_bottom = 0.086
+offset_right = 0.21598816
+offset_bottom = 0.27199936

@@ -1,0 +1,13 @@
+[gd_scene load_steps=5 format=3 uid="uid://c3iun5mw4ysov"]
+
+[ext_resource type="Script" uid="uid://brjobcymlyc0m" path="res://WeaponLibrary.gd" id="1_6ybvm"]
+[ext_resource type="PackedScene" uid="uid://clswa43aca80t" path="res://weapons/pistol.tscn" id="2_m2ebw"]
+[ext_resource type="PackedScene" uid="uid://noqd70fc4iju" path="res://weapons/sumachine_gun.tscn" id="3_k1ku2"]
+[ext_resource type="PackedScene" uid="uid://d11y13lj7jlt4" path="res://weapons/shotgun.tscn" id="4_yx57t"]
+
+[node name="WeaponLibrary" type="Node"]
+script = ExtResource("1_6ybvm")
+weapon_scene = Array[PackedScene]([ExtResource("2_m2ebw"), ExtResource("3_k1ku2"), ExtResource("4_yx57t")])
+weapon_texture = Array[String](["res://kenney_top-down-shooter/Gemini_Generated_Image_3srpey3srpey3srp-removebg-preview.png", "res://kenney_top-down-shooter/AK_47_drop.png", "res://kenney_top-down-shooter/shogun_side_3.png"])
+max_ammo = Array[int]([6, 30, 3])
+max_magazine = Array[int]([36, 90, 12])

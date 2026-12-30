@@ -3,22 +3,34 @@ extends Control
 
 @onready var server: Button = $"Hosting UI/VBoxContainer/Server"
 @onready var client: Button = $"Hosting UI/VBoxContainer/Client"
+
+@onready var option: Control = $Option
 @onready var hosting_ui: Control = $"Hosting UI"
 @onready var game_start_ui: Control = $"Game Start UI"
 @onready var player_joined: Control = $Player_joined
-@onready var line_edit: LineEdit = $Player_joined/LineEdit
-@onready var option: Control = $"Game Start UI/Panel/Option"
-@onready var option_close: Control = $"Game Start UI/Panel/Option_close"
-@onready var player_name_label: Label = $"Game Start UI/Panel/Option_close/PlayerNameLabel"
-@onready var name_label: Label = $"Game Start UI/Panel/Option/OptionsPanel/NameLabel"
-@onready var change_name_edit: TextEdit = $"Game Start UI/Panel/Option/OptionsPanel/ChangeNameEdit"
-@onready var change_name_button: Button = $"Game Start UI/Panel/Option/OptionsPanel/ChangeNameButton"
-@onready var confirm_name: Button = $"Game Start UI/Panel/Option/OptionsPanel/ConfirmName"
 
+@onready var player_name_label: Label = $"Game Start UI/Panel/Player_name_rect/PlayerNameLabel"
+@onready var name_label: Label = $Option/Panel/OptionsPanel/NameLabel
+@onready var change_name_edit: TextEdit = $Option/Panel/OptionsPanel/ChangeNameEdit
+@onready var confirm_name: Button = $Option/Panel/OptionsPanel/ConfirmName
+@onready var change_name_button: Button = $Option/Panel/OptionsPanel/ChangeNameButton
+@onready var line_edit: LineEdit = $Player_joined/LineEdit
+
+
+@onready var back_button: Button = $Back
 
 var listener: PacketPeerUDP
 var player_name: String = ""
 
+enum State{
+	EnterGame,
+	Home,
+	Hosting,
+	Settings
+}
+
+var current_state = -1: set = set_state
+var prev_state = -1
 
 func _on_server_pressed() -> void:
 	var success = HighLevelNetworkHandler.start_server(player_name)
@@ -33,8 +45,11 @@ func _on_server_pressed() -> void:
 		server.text = "SERVER ALREADY HOSTED"
 
 func _on_client_pressed() -> void:
-	start_listening()
-
+	if client.button_pressed:
+		start_listening()
+	else:
+		set_process(false)
+		client.text = "JOIN"
 
 func start_listening():
 	listener = PacketPeerUDP.new()
@@ -44,18 +59,16 @@ func start_listening():
 	client.text = "Listening for host..."
 
 
+
 func _ready() -> void:
+	get_tree().root.go_back_requested.connect(go_back)
 	SaveGame._load()
 	player_name = SaveGame.contents_to_save.player_name
 	
 	if player_name == "":
-		player_joined.show()
-		game_start_ui.hide()
-		hosting_ui.hide()
+		set_state(State.EnterGame)
 	else:
-		player_joined.hide()
-		game_start_ui.show()
-		option.hide()
+		set_state(State.Home)
 		player_name_label.text = player_name
 	
 	hosting_ui.hide()
@@ -65,12 +78,10 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if !line_edit.text.is_empty() and line_edit.text != player_name:
 		player_name = line_edit.text
-		print(player_name)
 		player_name_label.text = player_name
 	
 	if !change_name_edit.text.is_empty() and change_name_edit.text != player_name:
 		player_name = change_name_edit.text
-		print(player_name)
 		player_name_label.text = player_name
 	
 	if listener != null and listener.get_available_packet_count() > 0:
@@ -114,6 +125,32 @@ func get_true_ip():
 	return found_ip
 
 
+func set_state(new_state):
+	if new_state == current_state:
+		return
+	
+	prev_state = current_state
+	
+	for ui in get_children():
+		if !ui is Button:
+			ui.hide()
+	
+	if new_state == State.Home:
+		game_start_ui.show()
+		back_button.hide()
+	elif new_state == State.Settings:
+		option.show()
+		back_button.show()
+	elif new_state == State.EnterGame:
+		player_joined.show()
+		back_button.hide()
+	elif new_state == State.Hosting:
+		hosting_ui.show()
+		back_button.show()
+	
+	current_state = new_state
+
+
 func _on_exit_world_pressed() -> void:
 	if multiplayer.is_server():
 		multiplayer.multiplayer_peer.close()
@@ -122,35 +159,36 @@ func _on_exit_world_pressed() -> void:
 	if multiplayer.multiplayer_peer != null:
 		multiplayer.multiplayer_peer.close()
 		multiplayer.multiplayer_peer = null
-	
 
 
 func _on_play_pressed() -> void:
-	game_start_ui.hide()
-	hosting_ui.show()
+	set_state(State.Hosting)
 	server.text = "HOST"
 
 
 func _on_enter_game_pressed() -> void:
 	if !line_edit.text.is_empty():
-		game_start_ui.show()
-		option.hide()
-		player_joined.hide()
+		set_state(State.Home)
 		SaveGame.contents_to_save.player_name = player_name
 		SaveGame._save()
 
 
 func _on_settings_pressed() -> void:
-	option_close.hide()
-	change_name_edit.hide()
-	confirm_name.hide()
-	option.show()
+	set_state(State.Settings)
 	name_label.text = player_name
 
+func go_back():
+	if back_button.visible:
+		_on_back_pressed()
+	else:
+		_on_exit_game_pressed()
 
 func _on_back_pressed() -> void:
-	option.hide()
-	option_close.show()
+	set_state(prev_state)
+	set_process(false)
+	if client.button_pressed:
+		client.button_pressed = false
+		client.text = "JOIN"
 
 
 func _on_change_name_button_pressed() -> void:
@@ -158,6 +196,7 @@ func _on_change_name_button_pressed() -> void:
 	change_name_button.hide()
 	change_name_edit.show()
 	confirm_name.show()
+	back_button.hide()
 	change_name_edit.text = player_name
 
 
@@ -167,6 +206,11 @@ func _on_confirm_name_pressed() -> void:
 		change_name_button.show()
 		change_name_edit.hide()
 		confirm_name.hide()
+		back_button.show()
 		name_label.text = player_name
 		SaveGame.contents_to_save.player_name = player_name
 		SaveGame._save()
+
+
+func _on_exit_game_pressed() -> void:
+	get_tree().quit()

@@ -1,0 +1,144 @@
+[gd_scene load_steps=8 format=3 uid="uid://d11y13lj7jlt4"]
+
+[ext_resource type="PackedScene" uid="uid://ccisosndbjhq6" path="res://weapons/weapon.tscn" id="1_byptj"]
+[ext_resource type="PackedScene" uid="uid://bqtjmmiw7eq4l" path="res://weapons/bullet.tscn" id="2_ajl80"]
+[ext_resource type="Texture2D" uid="uid://cpbyj3ju76ms8" path="res://kenney_top-down-shooter/shotgun_top.png" id="3_fyfo2"]
+
+[sub_resource type="Animation" id="Animation_byptj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("Weapon/muzzleFlash:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Weapon/muzzleFlash:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0155),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SumachineGun/muzzleFlash:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ajl80"]
+resource_name = "muzzle_flash"
+length = 0.05
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Weapon/muzzleFlash:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Weapon/muzzleFlash:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(0.25, 0.7)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SumachineGun/muzzleFlash:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SumachineGun/muzzleFlash:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(0.25, 0.7)]
+}
+
+[sub_resource type="Animation" id="Animation_fyfo2"]
+resource_name = "reload"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("shotgun/Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -1.5707963267948966, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_byptj"]
+_data = {
+&"RESET": SubResource("Animation_byptj"),
+&"muzzle_flash": SubResource("Animation_ajl80"),
+&"reload": SubResource("Animation_fyfo2")
+}
+
+[node name="shotgun" instance=ExtResource("1_byptj")]
+bullet = ExtResource("2_ajl80")
+weapon_index = 2
+max_ammo = 3
+magazine = 12
+fire_rate = 1.0
+damage = 15.0
+bullet_count = 8
+spread_angle = 0.1
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("3_fyfo2")
+
+[node name="muzzleFlash" parent="." index="4"]
+position = Vector2(37, 0)
+
+[node name="PointLight2D" parent="muzzleFlash" index="0"]
+position = Vector2(4.1962935e-06, 96)
+scale = Vector2(4, 4)
+
+[node name="AnimationPlayer2" parent="." index="5"]
+libraries = {
+&"": SubResource("AnimationLibrary_byptj")
+}

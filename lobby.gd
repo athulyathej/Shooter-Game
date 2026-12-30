@@ -4,11 +4,16 @@ extends Node2D
 @onready var start_button: Button = $CanvasLayer/LobbyUI/Panel/StartButton
 @onready var match_time_spin: SpinBox = $CanvasLayer/LobbyUI/VBoxContainer/GameTimeLabel/MatchTimeSpin
 @onready var max_player_spin: SpinBox = $CanvasLayer/LobbyUI/VBoxContainer/MaxPlayersLabel/MaxPlayerSpin
+@onready var lobby_container: VBoxContainer = $CanvasLayer/LobbyUI/Panel/ScrollContainer/LobbyContainer
 
 var broadcaster: PacketPeerUDP
 var broadcaster_timer: Timer
 
+const CLICK_LIGHT_SCENE = preload("res://click_light.tscn")
+const LOBBY_DETAIL_SCENE = preload("res://UI/lobby_detail.tscn")
+
 func _ready() -> void:
+	get_tree().root.go_back_requested.connect(_on_server_back_pressed)
 	HighLevelNetworkHandler.connect("player_joined", self.update_lobby)
 	start_button.hide()
 		
@@ -26,30 +31,43 @@ func _ready() -> void:
 
 
 func update_lobby(players):
-	var lobby: Array
+	#var lobby: Array
+	for child in lobby_container.get_children():
+		child.queue_free()
 	for id in players.keys():
-		lobby.append(players[id])
+		var lobby_instance = LOBBY_DETAIL_SCENE.instantiate()
+		lobby_instance.player_name = players[id]
+		lobby_container.add_child(lobby_instance)
+		#lobby.append(players[id])
+		#lobby_container.add
 	
-	players_label.text = str(lobby)
+	#players_label.text = str(lobby)
 
 func _on_start_button_pressed() -> void:
 	if multiplayer.is_server():
 		broadcaster_timer.stop()
-		if HighLevelNetworkHandler.previous_lobby != {}:
-			for id in HighLevelNetworkHandler.previous_lobby:
-				if id in HighLevelNetworkHandler.connected_players.keys():
-					HighLevelNetworkHandler.rpc_id(id,"load_game_world", HighLevelNetworkHandler.connected_players)
-				else:
-					HighLevelNetworkHandler.rpc_id(id, "force_client_disconnect")
-				
-			for id in HighLevelNetworkHandler.new_joined:
-				if id in HighLevelNetworkHandler.connected_players.keys():
-					HighLevelNetworkHandler.rpc_id(id,"load_game_world", HighLevelNetworkHandler.connected_players)
-				else:
-					HighLevelNetworkHandler.rpc_id(id, "force_client_disconnect")
-		else:
-			for id in HighLevelNetworkHandler.connected_players.keys():
-				HighLevelNetworkHandler.rpc_id(id,"load_game_world", HighLevelNetworkHandler.connected_players)
+		
+		for id in HighLevelNetworkHandler.previous_lobby:
+			if not id in HighLevelNetworkHandler.connected_players:
+				HighLevelNetworkHandler.rpc_id(id, "force_client_disconnect")
+		
+		HighLevelNetworkHandler.server_start_match_load("res://main.tscn")
+		
+		#if HighLevelNetworkHandler.previous_lobby != {}:
+			#for id in HighLevelNetworkHandler.previous_lobby:
+				#if id in HighLevelNetworkHandler.connected_players.keys():
+					#HighLevelNetworkHandler.rpc_id(id,"load_game_world", HighLevelNetworkHandler.connected_players)
+				#else:
+					#HighLevelNetworkHandler.rpc_id(id, "force_client_disconnect")
+				#
+			#for id in HighLevelNetworkHandler.new_joined:
+				#if id in HighLevelNetworkHandler.connected_players.keys():
+					#HighLevelNetworkHandler.rpc_id(id,"load_game_world", HighLevelNetworkHandler.connected_players)
+				#else:
+					#HighLevelNetworkHandler.rpc_id(id, "force_client_disconnect")
+		#else:
+			#for id in HighLevelNetworkHandler.connected_players.keys():
+				#HighLevelNetworkHandler.rpc_id(id,"load_game_world", HighLevelNetworkHandler.connected_players)
 
 func start_broadcasting():
 	broadcaster = PacketPeerUDP.new()
@@ -121,3 +139,9 @@ func update_match_time(value):
 func update_max_players(value):
 	HighLevelNetworkHandler.active_player_limit = int(value)
 	max_player_spin.value = value
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var light = CLICK_LIGHT_SCENE.instantiate()
+		light.global_position = get_global_mouse_position()
+		get_tree().current_scene.add_child(light)

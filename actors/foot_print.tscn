@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://c2nxlmj3ondcg"]
+
+[ext_resource type="Texture2D" uid="uid://72iprxiovma5" path="res://kenney_top-down-shooter/Gemini_Generated_Image_b9blkdb9blkdb9bl (1).png" id="1_7pucg"]
+
+[node name="Foot_print" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.04069008, 0.0406901)
+texture = ExtResource("1_7pucg")

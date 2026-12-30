@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://cm7qy1tkkic5"]
+[gd_scene load_steps=6 format=3 uid="uid://cm7qy1tkkic5"]
 
 [ext_resource type="Script" uid="uid://dnh1vxsd1o7tm" path="res://lobby.gd" id="1_tftiq"]
 [ext_resource type="Theme" uid="uid://j04xy1x3wxml" path="res://themes/button.tres" id="1_xrgmn"]
-[ext_resource type="Script" uid="uid://7fphg3urc1gb" path="res://lobby_ui.gd" id="2_1gg6n"]
 [ext_resource type="Texture2D" uid="uid://sudtn38pok4s" path="res://kenney_top-down-shooter/sideswipe (1).svg" id="2_2wvic"]
+[ext_resource type="Theme" uid="uid://bgoep1obasy6t" path="res://themes/back.tres" id="3_1gg6n"]
+[ext_resource type="Texture2D" uid="uid://cd44hlbhl4ow7" path="res://kenney_top-down-shooter/pop_menu_background.png" id="4_tftiq"]
 
 [node name="Lobby" type="Node2D"]
 script = ExtResource("1_tftiq")
@@ -17,7 +18,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("2_1gg6n")
 
 [node name="Panel" type="Panel" parent="CanvasLayer/LobbyUI"]
 layout_mode = 1
@@ -28,46 +28,51 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_xrgmn")
 
-[node name="PlayersLabel" type="Label" parent="CanvasLayer/LobbyUI/Panel"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -228.0
-offset_top = -137.0
-offset_right = 228.0
-offset_bottom = -93.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "player"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="StartButton" type="Button" parent="CanvasLayer/LobbyUI/Panel"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = 6
+anchor_left = 1.0
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -153.0
-offset_top = 58.25
-offset_right = 153.0
-offset_bottom = 153.75
-grow_horizontal = 2
+offset_left = -262.0
+offset_top = 21.0
+offset_right = -84.0
+offset_bottom = 91.75
+grow_horizontal = 0
 grow_vertical = 2
 text = "START"
 
 [node name="ServerBack" type="Button" parent="CanvasLayer/LobbyUI/Panel"]
 layout_mode = 0
-offset_left = 31.0
-offset_top = 36.0
-offset_right = 102.0
-offset_bottom = 111.0
+offset_left = 28.0
+offset_top = 25.0
+offset_right = 85.0
+offset_bottom = 88.0
+theme = ExtResource("3_1gg6n")
 theme_override_icons/icon = ExtResource("2_2wvic")
+icon_alignment = 1
+vertical_icon_alignment = 2
 expand_icon = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/LobbyUI/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -506.0
+offset_top = -206.0
+offset_right = 175.0
+offset_bottom = 272.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LobbyContainer" type="VBoxContainer" parent="CanvasLayer/LobbyUI/Panel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/LobbyUI"]
 layout_mode = 1
@@ -76,13 +81,13 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -329.0
-offset_top = -117.0
+offset_left = -374.0
+offset_top = -159.0
 offset_right = -165.0
 offset_bottom = -39.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_constants/separation = 13
+theme_override_constants/separation = 37
 
 [node name="GameTimeLabel" type="Label" parent="CanvasLayer/LobbyUI/VBoxContainer"]
 layout_mode = 2
@@ -91,6 +96,23 @@ text = "Match Time:"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/LobbyUI/VBoxContainer/GameTimeLabel"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -22.5
+offset_right = 165.0
+offset_bottom = 29.5
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("4_tftiq")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="MatchTimeSpin" type="SpinBox" parent="CanvasLayer/LobbyUI/VBoxContainer/GameTimeLabel"]
 layout_mode = 1
 anchors_preset = 3
@@ -98,10 +120,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 14.0
-offset_top = -32.0
-offset_right = 131.0
-offset_bottom = 1.0
+offset_left = 4.0
+offset_top = -42.0
+offset_right = 132.0
+offset_bottom = 9.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("1_xrgmn")
@@ -119,6 +141,23 @@ text = "Max Players:"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/LobbyUI/VBoxContainer/MaxPlayersLabel"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -18.5
+offset_right = 165.0
+offset_bottom = 30.5
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("4_tftiq")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="MaxPlayerSpin" type="SpinBox" parent="CanvasLayer/LobbyUI/VBoxContainer/MaxPlayersLabel"]
 layout_mode = 1
 anchors_preset = 3
@@ -126,18 +165,19 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 15.0
-offset_top = -31.0
-offset_right = 131.0
+offset_left = 19.0
+offset_top = -29.0
+offset_right = 133.0
+offset_bottom = 5.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("1_xrgmn")
 min_value = 4.0
-max_value = 15.0
+max_value = 10.0
 value = 5.0
+rounded = true
 alignment = 1
 update_on_text_changed = true
-suffix = ": 00"
 
 [connection signal="pressed" from="CanvasLayer/LobbyUI/Panel/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/LobbyUI/Panel/ServerBack" to="." method="_on_server_back_pressed"]

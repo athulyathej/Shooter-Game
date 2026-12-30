@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bytu7gpldf56a"]
+
+[ext_resource type="Texture2D" uid="uid://bc3k50cbgs0pj" path="res://kenney_top-down-shooter/blood.png" id="1_fjl6a"]
+[ext_resource type="Script" uid="uid://dq4olcqxhu76w" path="res://actors/blood_splash.gd" id="2_bggv4"]
+
+[node name="Sprite2D" type="Sprite2D"]
+scale = Vector2(0.07714843, 0.07714843)
+texture = ExtResource("1_fjl6a")
+script = ExtResource("2_bggv4")

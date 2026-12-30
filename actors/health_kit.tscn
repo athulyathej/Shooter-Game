@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://shpwu24uiyyk"]
+
+[ext_resource type="Texture2D" uid="uid://pd7osc6gkfvc" path="res://kenney_top-down-shooter/Stylized Red Cross Medkit Icon.png" id="1_0blsh"]
+[ext_resource type="Script" uid="uid://u4trjck2n3cn" path="res://actors/health_kit.gd" id="1_t2284"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t2284"]
+radius = 18.027756
+
+[sub_resource type="Gradient" id="Gradient_0blsh"]
+offsets = PackedFloat32Array(0, 0.23195876, 0.48453608, 0.68041235)
+colors = PackedColorArray(0.7666196, 0.76661956, 0.76661956, 1, 0, 0.7376302, 0.62500036, 1, 8.362718e-07, 0.28775072, 0.09954069, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t2284"]
+gradient = SubResource("Gradient_0blsh")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Health_kit" type="Area2D"]
+collision_layer = 2
+collision_mask = 10
+script = ExtResource("1_t2284")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_t2284")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.06384411, 0.063844115)
+texture = ExtResource("1_0blsh")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+z_index = 1
+scale = Vector2(1.84375, 1.84375)
+texture = SubResource("GradientTexture2D_t2284")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

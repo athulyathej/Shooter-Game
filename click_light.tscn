@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://ic3kmxrdf2eq"]
+
+[ext_resource type="Script" uid="uid://c6v3bhjkjjwp2" path="res://click_light.gd" id="1_lssnj"]
+
+[sub_resource type="Gradient" id="Gradient_afi5c"]
+offsets = PackedFloat32Array(0.12371134, 0.7061856)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8gdcj"]
+gradient = SubResource("Gradient_afi5c")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="ClickLight" type="PointLight2D"]
+position = Vector2(-3.9999924, 2.0000076)
+scale = Vector2(3.296875, 3.296875)
+energy = 3.3
+range_layer_max = 1
+texture = SubResource("GradientTexture2D_8gdcj")
+script = ExtResource("1_lssnj")

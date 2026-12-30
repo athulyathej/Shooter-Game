@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://c32w3xwnqxll5"]
+
+[ext_resource type="PackedScene" uid="uid://csbxmvo7erk2e" path="res://weapons/weapon_display.tscn" id="1_y05tc"]
+[ext_resource type="Texture2D" uid="uid://begeclgx5h2hd" path="res://kenney_top-down-shooter/AK_47_drop.png" id="2_fmve4"]
+
+[node name="smgDisplay" instance=ExtResource("1_y05tc")]
+custom_minimum_size = Vector2(0, 60)
+anchors_preset = -1
+anchor_right = 0.11800001
+anchor_bottom = 0.086
+offset_right = 0.06399536
+offset_bottom = 0.27199936
+
+[node name="mainTextureRect" parent="." index="0"]
+texture_normal = ExtResource("2_fmve4")

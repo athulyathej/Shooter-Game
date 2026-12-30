@@ -1,7 +1,6 @@
-[gd_scene load_steps=20 format=3 uid="uid://ccisosndbjhq6"]
+[gd_scene load_steps=19 format=3 uid="uid://ccisosndbjhq6"]
 
 [ext_resource type="Script" uid="uid://c3or842jpmaf" path="res://weapons/weapon.gd" id="1_jfcw2"]
-[ext_resource type="PackedScene" uid="uid://bqtjmmiw7eq4l" path="res://weapons/bullet.tscn" id="2_56jbq"]
 [ext_resource type="Texture2D" uid="uid://co1nljoooeoq5" path="res://kenney_top-down-shooter/Tilesheet/towerDefense_tilesheet.png" id="3_aprtd"]
 [ext_resource type="Texture2D" uid="uid://n8uevvpi4q74" path="res://kenney_top-down-shooter/Untitled_design-removebg-preview.png" id="3_rchr3"]
 [ext_resource type="AudioStream" uid="uid://uyuw8tehpb3r" path="res://Sounds/freesound_community-shoot-1-81135.mp3" id="5_aprtd"]
@@ -213,7 +212,7 @@ tracks/4/keys = {
 "values": [0.0, -1.5707963267948966, 0.0]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_2hs0m"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ffbw6"]
 _data = {
 &"RESET": SubResource("Animation_sweqy"),
 &"muzzle_flash": SubResource("Animation_hqtel"),
@@ -247,7 +246,8 @@ stream_0/stream = ExtResource("8_qey4g")
 
 [node name="Weapon" type="Node2D"]
 script = ExtResource("1_jfcw2")
-Bullet = ExtResource("2_56jbq")
+fire_rate = 0.5
+damage = 10.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.07104411, 0.07104411)
@@ -279,10 +279,26 @@ texture = SubResource("GradientTexture2D_aprtd")
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="."]
 root_node = NodePath("../..")
 libraries = {
-&"": SubResource("AnimationLibrary_2hs0m")
+&"": SubResource("AnimationLibrary_ffbw6")
 }
 
 [node name="MuzzleParticles" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_56jbq")
+position = Vector2(13, 0)
+emitting = false
+lifetime = 0.11
+one_shot = true
+explosiveness = 0.67
+randomness = 0.2
+spread = 69.43
+gravity = Vector2(0, 0)
+initial_velocity_min = 399.3
+initial_velocity_max = 399.3
+scale_amount_min = 0.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_aprtd")
+
+[node name="MuzzleParticles2" type="CPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_56jbq")
 position = Vector2(13, 0)
 emitting = false
